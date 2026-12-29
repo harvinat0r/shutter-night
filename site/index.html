@@ -48,11 +48,17 @@
 
 <div class="info">
   <section id="where">
-    <h2 tabindex="-1" id="whereT">하남시 약 판매 등록 편의점</h2>
-    <p>보건소에 등록한 매장이에요. 재고는 매장에서 확인하세요.</p>
-    <div class="seg" id="dong" role="group" aria-label="동네"></div>
+    <h2 tabindex="-1" id="whereT">가까운 등록 편의점</h2>
+    <p>보건소에 약 판매를 등록한 전국 <span id="storeN">4만여</span>곳이에요. 약이 남아 있는지는 매장에 물어보세요.</p>
+    <button class="btn near" id="near" type="button">내 위치에서 찾기</button>
+    <div class="area">
+      <select id="sido" aria-label="시도"></select>
+      <select id="gu" aria-label="시군구" disabled></select>
+      <input id="q" type="search" placeholder="동, 도로, 매장 이름" aria-label="동, 도로, 매장 이름으로 좁히기" autocomplete="off" hidden>
+    </div>
+    <p class="msg" id="stMsg" role="status"></p>
     <ul class="st" id="st"></ul>
-    <p class="else">하남시가 아니라면 <a href="https://map.naver.com/p/search/편의점" target="_blank" rel="noopener">가까운 편의점</a>을 찾고, 약을 파는지 먼저 물어보세요.</p>
+    <button class="btn near" id="more" type="button" hidden>더 보기</button>
   </section>
   <section>
     <details>
@@ -63,7 +69,7 @@
       <summary><span>자료와 주의할 점</span></summary>
       <p>AI 답: <a id="src" target="_blank" rel="noopener">GenRank.com</a>. <span id="span"></span> 4주 동안 나온 답에서 그 이름이 나온 답을 센 수예요. <span id="least"></span>번 이상 나온 이름을 12개까지 진열했고, 같은 제품을 다르게 부른 이름은 하나만 남겼어요. 품질이나 판매 순위가 아닙니다.</p>
       <p>편의점 약: <a href="https://www.mohw.go.kr/menu.es?mid=a10702040200" target="_blank" rel="noopener">보건복지부 안전상비의약품 13개 품목</a>(2026년 3월 31일 수정).</p>
-      <p>매장: <a href="https://www.data.go.kr/data/15178006/fileData.do" target="_blank" rel="noopener">하남시 안전상비 의약품 판매업소 현황</a>(2026년 10월 30일) 가운데 19곳만 먼저 넣었어요. ‘밤거리약국’은 지어낸 이름입니다.</p>
+      <p>매장: <a href="https://www.data.go.kr/data/15154791/openapi.do" target="_blank" rel="noopener">행정안전부 안전상비의약품 판매업소</a> 가운데 영업 중인 곳(<span id="storeD"></span>까지 갱신). 거리는 직선거리예요. 위치 좌표는 이 기기 안에서만 계산하고 보내지 않아요. ‘밤거리약국’은 지어낸 이름입니다.</p>
       <p>약 모양, 색, 크기, 성분: <a href="https://nedrug.mfds.go.kr/searchDrug" target="_blank" rel="noopener">식품의약품안전처 의약품안전나라</a>(2026년 12월 29일 확인). 알약끼리는 실제 크기 비율이고, 병과 포는 비율을 맞추지 않은 그림이에요. 물음표 상자는 이름만으로 제품을 가릴 수 없는 약입니다.</p>
     </details>
   </section>
@@ -77,12 +83,13 @@
   <div class="blister" id="db"></div>
   <p id="ds"></p>
   <ul><li id="di"></li><li>한 번에 1개 포장만 살 수 있어요.</li><li>12세 미만에게는 팔지 않아요.</li><li>포장의 주의사항을 읽고, 증상이 심하면 119에 전화하세요.</li></ul>
-  <div class="row"><button class="btn main" id="go">하남시 등록 편의점</button><button class="btn" id="close">닫기</button></div>
+  <div class="row"><button class="btn main" id="go">가까운 편의점 찾기</button><button class="btn" id="close">닫기</button></div>
 </div></dialog>
 <noscript>이 화면은 자바스크립트가 필요합니다. 편의점에서 파는 감기약은 판콜에이내복액과 판피린티정입니다.</noscript>
 <script src="answers.js"></script>
 <script src="data.js"></script>
 <script src="pill.js"></script>
 <script src="app.js"></script>
+<script src="stores.js"></script>
 </body>
 </html>

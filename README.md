@@ -10,7 +10,7 @@
 1. 감기, 두통, 체함 중 하나를 고릅니다.
 2. 2층 약국의 셔터를 끌어내립니다. 편의점에서 파는 약만 1층으로 떨어집니다.
 3. 떨어진 약을 누르면 점원에게 보여 줄 이름이 크게 뜹니다.
-4. 동네를 골라 약을 파는 편의점을 지도에서 엽니다.
+4. 내 위치나 시군구로 약 판매를 등록한 편의점을 찾아 지도에서 엽니다.
 
 ## 자료
 
@@ -19,7 +19,7 @@
 | [GenRank.com](https://www.genrank.com/ko-kr) API `/questions/results` | 진열한 약 이름과 AI 답 수 | 2026-12-27 주 |
 | [보건복지부 안전상비의약품](https://www.mohw.go.kr/menu.es?mid=a10702040200) | 편의점에서 파는 13개 품목과 포장 | 2026-03-31 |
 | [식품의약품안전처 의약품안전나라](https://nedrug.mfds.go.kr/searchDrug) | 약의 모양, 색, 크기, 성분 | 2026-12-29 |
-| [하남시 안전상비 의약품 판매업소 현황](https://www.data.go.kr/data/15178006/fileData.do) | 편의점 19곳 | 2026-10-30 |
+| [행정안전부 안전상비의약품 판매업소 API](https://www.data.go.kr/data/15154791/openapi.do) | 전국 등록 매장 41,797곳 | 2026-12-28 |
 
 AI 답 수는 품질이나 판매 순위가 아닙니다. 어떤 약을 먹을지는 알려 주지 않습니다.
 
@@ -27,7 +27,7 @@ AI 답 수는 품질이나 판매 순위가 아닙니다. 어떤 약을 먹을�
 
 - 약 모양 자동 갱신. [의약품 낱알식별 API](https://www.data.go.kr/data/15057639/openapi.do)를 붙일 계획입니다. 사진은 쓰지 않고 `site/pill.js`가 모양과 크기로 그립니다.
 - GenRank.com 값 자동 갱신. 지금은 새 주간 결과가 나오면 `tools/fetch_genrank.py`를 직접 실행합니다.
-- 내 위치에서 가까운 편의점. [전국 판매업소 API](https://www.data.go.kr/data/15154791/openapi.do)를 붙일 계획입니다.
+- 매장별 재고. 공공데이터에 없어서 매장에 물어보도록 안내합니다.
 - 앱 안에서 보는 문 연 약국. 지금은 응급의료포털로 연결합니다.
 
 ## 실행
@@ -40,6 +40,12 @@ AI 답 수를 새로 받을 때는 `.env`에 `GENRANK_API_KEY`를 넣고 실행�
 
 ```bash
 python3 tools/fetch_genrank.py
+```
+
+매장 목록은 `DATA_GO_KR_KEY`를 넣고 받습니다. API가 시군구 코드를 요구해서 230곳을 차례로 조회하고 시군구별 파일로 나눕니다. 좌표는 EPSG:5174에서 위도·경도로 바꾸고, 휴대전화 번호는 싣지 않습니다.
+
+```bash
+python3 tools/fetch_stores.py
 ```
 
 `main`에 올리면 GitHub Actions가 `site/`를 GitHub Pages에 배포합니다.

@@ -14,7 +14,6 @@
   // 받침에 맞춰 은/는을 붙인다
   const topic = w => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c < 0 || c > 11171 ? '은(는)' : c % 28 ? '은' : '는'); };
   let symptom = SHELF[store.get('symptom')] ? store.get('symptom') : '감기';
-  let town = STORES[store.get('dong')] ? store.get('dong') : '신장동';
   let pos = 0, drag = null, cells = [], shown = null;
 
   const el = (tag, text, cls) => {
@@ -98,18 +97,7 @@
     $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
 
-  function stores() {
-    press($('dong'), town);
-    $('st').replaceChildren(...STORES[town].map(([name, addr]) => {
-      const l = el('li'), a = el('a');
-      a.href = 'https://map.naver.com/p/search/' + encodeURIComponent(`하남시 ${addr} ${name.split(' ')[0]}`);
-      a.target = '_blank'; a.rel = 'noopener';
-      a.append(el('b', name), el('span', addr), el('em', '지도 보기')); l.append(a); return l;
-    }));
-  }
-
   chips($('pick'), Object.keys(SHELF), k => { symptom = k; store.set('symptom', k); load(); });
-  chips($('dong'), Object.keys(STORES), k => { town = k; store.set('dong', k); stores(); });
 
   // 끌기는 손잡이에서만 받는다. 셔터 면에서는 화면이 그대로 스크롤된다
   const s = $('shutter'), g = s.querySelector('.grip'), calm = () => s.classList.remove('nudge');
@@ -143,5 +131,5 @@
   $('now').textContent = h >= 9 && h < 19 ? '지금은 낮이라 문 연 약국이 있을 수 있어요. 먼저 찾아보세요.' : '늦은 시간에도 여는 약국이 있어요. 가기 전에 전화해 보세요.';
   $('span').textContent = `${day(ANSWERS.from)} 주부터 ${day(ANSWERS.to)} 주까지`;
   $('least').textContent = ANSWERS.min;
-  load(); stores(); s.classList.add('nudge');
+  load(); s.classList.add('nudge');
 }
