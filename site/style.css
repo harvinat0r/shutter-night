@@ -33,7 +33,7 @@ svg{display:block;overflow:visible;flex:none}
 .item .drug{filter:drop-shadow(0 2px 1px #7a4f2c77)}
 .tag{display:flex;justify-content:space-between;align-items:center;gap:3px;margin:2px 0;background:#fffdf4;color:var(--ink);padding:0 4px;font-size:13px;line-height:18px;letter-spacing:-.06em;white-space:nowrap}
 .tag b{font-weight:600}.tag .long{font-size:11.5px}.tag i{font-style:normal;font-weight:700;color:#a3281e;letter-spacing:0}
-.gone .drug{transform:translateY(380px) rotate(50deg);opacity:0}.gone .tag{background:#e9d2a6;color:#6a4a2c}
+.gone .drug{transform:translateY(380px) rotate(28deg);opacity:0}.gone .flip{transform:rotateX(540deg)}.gone .tag{background:#e9d2a6;color:#6a4a2c}
 /* 셔터 */
 .shutter{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(#cdd5d9 0,#a3b0b7 5px,#87969e 13px,#5f6e77 15px,#cdd5d9 16px);transform:translateY(calc(50px - 100%));box-shadow:0 7px 12px #0005}
 .ease{transition:transform .85s cubic-bezier(.45,0,.5,1)}
@@ -51,9 +51,9 @@ svg{display:block;overflow:visible;flex:none}
 .hint{align-self:center;text-align:center;color:#b3c8c3}.open .hint{display:none}
 .got{display:flex;justify-content:center;padding:0 6px}.got:empty{display:none}
 .got button{flex:0 1 150px;border:0;background:none;padding:6px 2px 0;color:var(--ink);height:108px;display:grid;grid-template-rows:1fr 42px}
-.got .drug{animation:land .5s;padding-bottom:2px;filter:drop-shadow(0 3px 1px #2b5a4d44)}
+.got .drug{animation:land .6s;padding-bottom:2px;filter:drop-shadow(0 3px 1px #2b5a4d44)}
 .got b{background:linear-gradient(#b4cac2 0 5px,#fff 5px);font-size:14px;line-height:1.15;letter-spacing:-.04em;display:grid;place-content:center;padding-top:5px}
-@keyframes land{0%{transform:translateY(-130px) rotate(-60deg)}60%{transform:none}78%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes land{0%{transform:translateY(-150px) rotate(-28deg)}60%{transform:none}78%{transform:translateY(-9px) rotate(5deg)}}
 /* 길 */
 .road{background:linear-gradient(#3b4650,#29323b);border-top:8px solid #8c969d;padding:16px max(16px,calc(50% - 235px)) 20px;display:flex;flex-wrap:wrap;gap:10px;transition:background .5s}
 .btn{flex:1 1 150px;min-height:50px;border-radius:12px;border:2px solid #ffffff80;background:none;color:inherit;font-weight:700;padding:8px 10px;text-align:center;text-decoration:none;display:grid;place-items:center}
@@ -76,7 +76,7 @@ dialog{border:0;padding:0;width:min(420px,calc(100vw - 32px));border-radius:20px
 dialog::backdrop{background:#07121ddd}
 .card{padding:20px;display:grid;gap:9px}.card p{color:#566370}
 .card strong{font:clamp(32px,9.6vw,44px)/1.1 "Black Han Sans","Apple SD Gothic Neo",sans-serif}.card>span{font-size:20px;font-weight:600}
-.blister{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:9px 12px;padding:14px 10px;border-radius:12px;background:linear-gradient(135deg,#e3e8eb,#c3ccd2 45%,#eef1f3)}.blister svg{filter:drop-shadow(0 2px 2px #0005)}
+.blister{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:9px 12px;padding:14px 10px;border-radius:12px;background:linear-gradient(135deg,#e3e8eb,#c3ccd2 45%,#eef1f3)}.blister{border:0;width:100%;font:inherit}.blister:enabled{cursor:pointer}.blister svg,.blister .flip img{filter:drop-shadow(0 2px 2px #0005)}
 .row{display:flex;gap:8px}.row .btn{flex:1}.row .main{flex:2.4}
 .card #ds{font-size:14px;text-align:center;margin-top:-4px}
 .card ul{background:#eef2f4;border-radius:12px;padding:12px 14px;margin:0;font-size:15px}.card li{padding:3px 0}.card li:empty{display:none}#di{font-weight:700;color:#a3281e}
@@ -95,3 +95,9 @@ dialog::backdrop{background:#07121ddd}
 .msg{margin-top:12px;font-size:15px}.msg:empty{display:none}
 .st li{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #dbe1e5}.st li a{border:0}.st .map{column-gap:10px}.st b small{font-weight:600;color:#a3281e;margin-left:6px;font-size:14px}
 .st .tel{display:flex;padding:0 0 0 16px;font-weight:700;color:#0c6856}
+/* 알약 사진은 앞뒤 두 장을 겹쳐 두고 뒤집는다 */
+.drug,.blister{perspective:500px}
+.flip{position:relative;display:block;flex:none;transform-style:preserve-3d;transition:transform .5s}
+.flip img{position:absolute;inset:0;backface-visibility:hidden}.flip img+img{transform:rotateX(180deg)}
+.got .flip{animation:tumble .6s ease-out}@keyframes tumble{0%{transform:rotateX(-540deg)}}
+.back .flip{transform:rotateX(180deg)}

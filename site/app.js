@@ -22,7 +22,7 @@
     if (cls) e.className = cls;
     return e;
   };
-  // pill()은 data.js의 고정 값으로만 SVG를 만든다
+  // pill()은 data.js의 고정 값으로만 HTML을 만든다
   const drug = (look, px) => { const d = el('div', null, 'drug'); d.innerHTML = pill(LOOK[look], px); return d; };
   const press = (box, v) => [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   const chips = (box, keys, fn) => box.append(...keys.map(k => {
@@ -91,8 +91,9 @@
     const { name, look, n, unit, type, ing } = SOLD[k], { mm } = LOOK[look];
     $('dn').textContent = name;
     $('dp').textContent = `${type} · ${n}${unit}`;
-    $('db').innerHTML = pill(LOOK[look], mm ? (n > 6 ? 3.7 : 4.4) : 7).repeat(n);
-    $('ds').textContent = mm ? `실제 알약 크기 ${mm[0]} × ${mm[1]}mm` : '병 모양은 실제와 다를 수 있어요';
+    $('db').innerHTML = pill(LOOK[look], mm ? (n > 6 ? 4.2 : 5) : 7).repeat(n);
+    $('db').classList.remove('back'); $('db').disabled = !mm;
+    $('ds').textContent = mm ? `실제 크기 ${mm[0]} × ${mm[1]}mm · 약을 누르면 뒤집혀요` : '병은 그림이라 실제 포장과 달라요';
     $('di').textContent = ing ? `${ing}이 든 약이에요. 같은 성분이 든 다른 약과 함께 먹지 않도록 약사에게 물어보세요.` : '';
     $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
@@ -123,6 +124,7 @@
     if (step) { e.preventDefault(); calm(); move(pos + step, true); }
   };
   $('auto').onclick = () => { calm(); move(pos > .97 ? 0 : 1, true); };
+  $('db').onclick = () => $('db').classList.toggle('back');
   $('close').onclick = () => $('dlg').close();
   $('go').onclick = () => { $('dlg').close(); $('whereT').focus({ preventScroll: true }); $('where').scrollIntoView(); };
   $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };

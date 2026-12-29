@@ -1,26 +1,27 @@
-// 약 모양을 SVG 글자열로 만든다. 알약은 LOOK의 mm 비율 그대로, 병과 포는 크기를 맞추지 않은 그림이다.
+// 약 하나를 HTML 글자열로 만든다. 값은 data.js의 고정 자료만 쓴다.
+// 알약은 식약처 사진을 mm 비율대로, 병과 포는 비율을 맞추지 않은 그림으로 보여 준다.
 const pill = (look, pxPerMm) => {
-  const svg = (w, h, px, body) => `<svg viewBox="0 0 ${w} ${h}" width="${(w * px).toFixed(1)}" height="${(h * px).toFixed(1)}" aria-hidden="true">${body}</svg>`;
   const k = pxPerMm;
+  const svg = (w, h, px, body) => `<svg viewBox="0 0 ${w} ${h}" width="${(w * px).toFixed(1)}" height="${(h * px).toFixed(1)}" aria-hidden="true">${body}</svg>`;
   if (!look) return svg(16, 12, k * .82, '<path d="M1 3h10v8H1z" fill="#d9d5ca"/><path d="M1 3l2-2h10l-2 2z" fill="#f1eee5"/><path d="M11 3l2-2v8l-2 2z" fill="#aaa598"/><text x="6" y="9.300" font-size="6.500" font-weight="700" text-anchor="middle" fill="#6d695f">?</text>');
-  const { kind, color, mm = [], print } = look, [L, W] = mm;
-  const shade = '#3b2a1e';
-  if (kind === 'long' || kind === 'gel') {
-    const r = W / 2, box = y => `x=".5" y="${y}" width="${L}" height="${W}" rx="${kind === 'gel' ? L / 2 : r}" ry="${r}"`;
-    const face = kind === 'long'
-      ? `<rect ${box(1.8)} fill="${color}"/><rect ${box(1.8)} fill="${shade}" opacity=".3"/><rect ${box(.5)} fill="${color}" stroke="#fff" stroke-opacity=".7" stroke-width=".35"/>`
-      : `<rect ${box(1.2)} fill="${color}"/><rect ${box(1.2)} fill="${shade}" opacity=".28"/><rect ${box(.5)} fill="${color}"/><ellipse cx="${L * .56 + .5}" cy="${W * .66 + .5}" rx="${L * .33}" ry="${W * .22}" fill="#fff" opacity=".42"/>`;
-    const text = print ? `<text x="${L / 2 + .5}" y="${W / 2 + 1.55}" font-size="${print.length > 5 ? 2.7 : 3.4}" font-weight="700" letter-spacing=".25" text-anchor="middle" fill="${shade}" opacity=".42" font-family="Arial,sans-serif">${print}</text>` : '';
-    return svg(L + 1, W + 2.6, k, face + text + `<path d="M${r * .75 + .5} ${W * .2 + .5}H${L * .62}" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".85"/>`);
+  if (look.mm) {
+    const [w, h] = look.mm.map(v => (v * k).toFixed(1));
+    const side = s => `<img src="pills/${look.seq}-${s}.webp" width="${w}" height="${h}" alt="" draggable="false">`;
+    return `<span class="flip" style="width:${w}px;height:${h}px">${side('f')}${side('b')}</span>`;
   }
-  if (kind === 'round') {
-    const c = L / 2 + .5;
-    return svg(L + 1, L * .8 + 2.8, k, `<ellipse cx="${c}" cy="${L * .4 + 2}" rx="${L / 2}" ry="${L * .4}" fill="${color}"/><ellipse cx="${c}" cy="${L * .4 + 2}" rx="${L / 2}" ry="${L * .4}" fill="${shade}" opacity=".32"/><ellipse cx="${c}" cy="${L * .4 + .5}" rx="${L / 2}" ry="${L * .4}" fill="${color}"/><path d="M${L * .2} ${L * .28}Q${L * .32} ${L * .13} ${L * .6} ${L * .13}" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8"/>`);
-  }
-  if (kind === 'tri') {
-    const t = (y, f, o = 1) => `<path d="M6.200 ${2.6 + y}L10 ${8.4 + y}H2.400z" fill="${f}" stroke="${f}" stroke-width="3.600" stroke-linejoin="round" opacity="${o}"/>`;
-    return svg(12.4, 12.2, k, t(1.5, color) + t(1.5, shade, .3) + t(0, color) + '<path d="M3.400 6.600L5.500 3.200" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8"/>');
-  }
-  if (kind === 'bottle') return svg(24, 48, k * .24, `<rect x="6" y="1" width="12" height="8" rx="1.500" fill="#dfe5e8"/><path d="M7 9h10v3c0 3 6 4 6 9v22a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V21c0-5 6-6 6-9z" fill="#7a3f14"/><path d="M1 23h22v16H1z" fill="#fff8ea"/><path d="M1 32h22v7H1z" fill="${color}"/><path d="M18 14c2 2 5 4 5 8v21a4 4 0 0 1-4 4h-1z" fill="#000" opacity=".18"/><path d="M5 19v24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>`);
-  return svg(32, 46, k * .25, `<path d="M1 1h30l-1 5 1 35-1 4H2l-1-4 1-35z" fill="#fff8ea"/><path d="M2 20h28l1 21-1 4H2l-1-4z" fill="${color}"/><path d="M1 1h30l-1 5H2z" fill="#bfc6ca"/><path d="M25 6h5l1 35-1 4h-5z" fill="#000" opacity=".14"/><path d="M6 10v28" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`);
+  const { kind, top, body, end, ink, words } = look;
+  const text = (y, size, t) => `<text x="50%" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${ink}" textLength="${Math.min(t.length * size * .92, kind === 'stick' ? 13 : 23)}" lengthAdjust="spacingAndGlyphs">${t}</text>`;
+  if (kind === 'bottle') return svg(30, 62, k * .2, `
+    <path d="M9 12h12v4c0 4 8 5 8 12v29a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V28c0-7 8-8 8-12z" fill="url(#glass)"/>
+    <path d="M10 16c0 4-7 6-7 12" fill="none" stroke="#fff" stroke-width="1.200" opacity=".45" stroke-linecap="round"/>
+    <path d="M1 28h28v28H1z" fill="${body}"/><path d="M1 28h28v7H1z" fill="${top}"/><path d="M1 51h28v5H1z" fill="${end}"/>
+    ${text(43, 8.5, words[0])}${text(49.6, 6, words[1])}
+    <path d="M1 28h28v28H1z" fill="url(#round)"/>
+    <rect x="7.500" y="1" width="15" height="11" rx="1.500" fill="url(#cap)"/><path d="M10 2v8M12.500 2v8M15 2v8M17.500 2v8M20 2v8" stroke="#7a5a12" stroke-width=".5" opacity=".6"/><path d="M7.500 10h15v2h-15z" fill="#8c6a1c" opacity=".55"/>`);
+  const [W, H, a, b] = kind === 'stick' ? [18, 62, 34, 41] : [32, 46, 25, 33];
+  return svg(W, H, k * (kind === 'stick' ? .2 : .26), `
+    <path d="M1 1h${W - 2}v${H - 2}H1z" fill="${body}"/><path d="M1 1h${W - 2}v${H * .24}H1z" fill="${top}"/><path d="M1 ${H * .82}h${W - 2}V${H - 1}H1z" fill="${end}"/>
+    ${text(a, kind === 'stick' ? 5.5 : 9, words[0])}${text(b, kind === 'stick' ? 5 : 7, words[1])}
+    <path d="M1 1h${W - 2}v${H - 2}H1z" fill="url(#round)"/>
+    <path d="M1 1h${W - 2}v3H1zM1 ${H - 4}h${W - 2}v3H1z" fill="#000" opacity=".13"/><path d="M2 2.500h${W - 4}M2 ${H - 2.5}h${W - 4}" stroke="#fff" stroke-width=".7" stroke-dasharray="1 .7" opacity=".7"/>`);
 };

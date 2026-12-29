@@ -1,33 +1,34 @@
 // AI 답 수는 answers.js에 있다 (tools/fetch_genrank.py가 GenRank.com API로 만든다)
 // 품목명과 포장: 보건복지부 안전상비의약품 목록 (2026-03-31 수정)
-// 모양·색·크기·성분: 식품의약품안전처 의약품안전나라 (2026-12-29 확인), itemSeq는 품목기준코드
+// 모양·색·크기·성분: 식품의약품안전처 의약품안전나라 (2026-12-30 확인), seq는 품목기준코드
 const APAP = '아세트아미노펜';
-// 모양: long 장방형, round 원형, tri 삼각형, gel 연질캡슐, bottle 병, pouch 포. mm는 [긴 쪽, 짧은 쪽]
+// 알약은 식약처 사진(site/pills/<seq>-f.webp, -b.webp)으로, 병과 포는 실물의 색 배치를 따라 그린 그림으로 보여 준다
+// long 장방형, round 원형, tri 삼각형, gel 연질캡슐, bottle 병, pouch 포, stick 긴 포. mm는 [긴 쪽, 짧은 쪽]
 const LOOK = {
-  타이레놀500: { kind: 'long', color: '#fbfaf5', mm: [17.6, 7.1], print: 'TYLENOL', seq: 202106092 },
-  판피린티: { kind: 'long', color: '#fbfaf5', mm: [15.3, 7], print: 'PANT', seq: 199400202 },
-  판콜에이: { kind: 'bottle', color: '#e5b93a', seq: 196800036 },
-  베아제: { kind: 'long', color: '#a9d08a', mm: [13.3, 7.4], seq: 198700405 },
-  닥터베아제: { kind: 'long', color: '#f0924a', mm: [14.9, 8.3], seq: 200300406 },
-  훼스탈플러스: { kind: 'long', color: '#fdfcf8', mm: [14.5, 8.5], seq: 199801026 },
-  훼스탈골드: { kind: 'long', color: '#fbfaf5', mm: [13.6, 8.5], seq: 199900926 },
-  판피린큐: { kind: 'bottle', color: '#c98a2e', seq: 200700547 },
-  판콜에스: { kind: 'bottle', color: '#e5c95a', seq: 198900672 },
-  모드콜에스: { kind: 'gel', color: '#f2c933', mm: [16.3, 10], seq: 201204330 },
-  콜대원콜드큐: { kind: 'pouch', color: '#c9342c', seq: 202105006 },
-  타이레놀콜드에스: { kind: 'long', color: '#f3cf4a', mm: [16.8, 6.8], seq: 202106954 },
-  테라플루데이: { kind: 'pouch', color: '#efe3a4', seq: 200807251 },
-  게보린: { kind: 'tri', color: '#f08f8a', mm: [11.2, 11.2], seq: 197900277 },
-  애드빌: { kind: 'round', color: '#c58a62', mm: [11.5, 11.5], seq: 200109769 },
-  탁센: { kind: 'gel', color: '#6cc3b4', mm: [15.6, 9.7], seq: 200710782 },
-  이지엔애니: { kind: 'gel', color: '#79c9bd', mm: [13.1, 8.1], seq: 200400463 },
-  펜잘큐: { kind: 'long', color: '#f6e9a8', mm: [17, 7], seq: 200810700 },
-  낙센: { kind: 'long', color: '#f6e9a8', mm: [12.5, 5.8], seq: 197500016 },
-  사리돈에이: { kind: 'round', color: '#fbfaf5', mm: [13.2, 13.2], seq: 200610627 },
-  까스활명수큐: { kind: 'bottle', color: '#a8442a', seq: 198900667 },
-  베나치오액: { kind: 'bottle', color: '#d3a03a', seq: 200809325 },
-  겔포스엠: { kind: 'pouch', color: '#f4f0e6', seq: 199400883 },
-  개비스콘: { kind: 'pouch', color: '#f1e6bd', seq: 200801645 },
+  타이레놀500: { kind: 'long', mm: [17.6, 7.1], seq: 202106092 },
+  판피린티: { kind: 'long', mm: [15.3, 7], seq: 199400202 },
+  판콜에이: { kind: 'bottle', top: '#f7c600', body: '#fbd21c', end: '#1d1d1b', ink: '#1d1d1b', words: ['판콜', '에이'], seq: 196800036 },
+  베아제: { kind: 'long', mm: [13.3, 7.4], seq: 198700405 },
+  닥터베아제: { kind: 'long', mm: [14.9, 8.3], seq: 200300406 },
+  훼스탈플러스: { kind: 'long', mm: [14.5, 8.5], seq: 199801026 },
+  훼스탈골드: { kind: 'long', mm: [13.6, 8.5], seq: 199900926 },
+  판피린큐: { kind: 'bottle', top: '#e8b923', body: '#1f4fa3', end: '#e8b923', ink: '#fff', words: ['판피린', '큐'], seq: 200700547 },
+  판콜에스: { kind: 'bottle', top: '#d8232a', body: '#fff', end: '#d8232a', ink: '#1d1d1b', words: ['판콜', '에스'], seq: 198900672 },
+  모드콜에스: { kind: 'gel', mm: [16.3, 10], seq: 201204330 },
+  콜대원콜드큐: { kind: 'stick', top: '#fff', body: '#d3202b', end: '#a5141d', ink: '#fff', words: ['콜대원', '콜드'], seq: 202105006 },
+  타이레놀콜드에스: { kind: 'long', mm: [16.8, 6.8], seq: 202106954 },
+  테라플루데이: { kind: 'pouch', top: '#f08a1d', body: '#fdf3d0', end: '#f08a1d', ink: '#c2410c', words: ['테라', '플루'], seq: 200807251 },
+  게보린: { kind: 'tri', mm: [11.2, 11.2], seq: 197900277 },
+  애드빌: { kind: 'round', mm: [11.5, 11.5], seq: 200109769 },
+  탁센: { kind: 'gel', mm: [15.6, 9.7], seq: 200710782 },
+  이지엔애니: { kind: 'gel', mm: [13.1, 8.1], seq: 200400463 },
+  펜잘큐: { kind: 'long', mm: [17, 7], seq: 200810700 },
+  낙센: { kind: 'long', mm: [12.5, 5.8], seq: 197500016 },
+  사리돈에이: { kind: 'round', mm: [13.2, 13.2], seq: 200610627 },
+  까스활명수큐: { kind: 'bottle', top: '#d8232a', body: '#fffbe9', end: '#d8232a', ink: '#12834a', words: ['까스', '활명수'], seq: 198900667 },
+  베나치오액: { kind: 'bottle', top: '#2f6b35', body: '#17201a', end: '#e07a1f', ink: '#fff', words: ['베나', '치오'], seq: 200809325 },
+  겔포스엠: { kind: 'pouch', top: '#fff', body: '#ffd21f', end: '#fff', ink: '#1d1d1b', words: ['겔포스', '엠'], seq: 199400883 },
+  개비스콘: { kind: 'stick', top: '#fff', body: '#e0348b', end: '#14a08f', ink: '#fff', words: ['개비', '스콘'], seq: 200801645 },
 };
 // 편의점에서 파는 품목
 const SOLD = {
