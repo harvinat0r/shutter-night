@@ -1,0 +1,41 @@
+# 셔터 내린 밤
+
+약국이 닫힌 밤, AI가 추천한 약 가운데 **편의점에서 살 수 있는 것**을 셔터를 내려 확인하는 웹입니다.
+
+- 써 보기: https://harvinat0r.github.io/shutter-night/
+- 상태: 시안. GenRank.com 공모전 2027 개발 트랙 준비 중
+
+## 써 보는 순서
+
+1. 감기, 두통, 체함 중 하나를 고릅니다.
+2. 2층 약국의 셔터를 끌어내립니다. 편의점에서 파는 약만 1층으로 떨어집니다.
+3. 떨어진 약을 누르면 점원에게 보여 줄 이름이 크게 뜹니다.
+4. 동네를 골라 약을 파는 편의점을 지도에서 엽니다.
+
+## 자료
+
+| 자료 | 쓴 곳 | 기준일 |
+|---|---|---|
+| [GenRank.com](https://www.genrank.com/ko-kr) 질문 화면 | 진열한 약 이름과 AI 답 수 | 2026-12-27 주 |
+| [보건복지부 안전상비의약품](https://www.mohw.go.kr/menu.es?mid=a10702040200) | 편의점에서 파는 13개 품목과 포장 | 2026-03-31 |
+| [하남시 안전상비 의약품 판매업소 현황](https://www.data.go.kr/data/15178006/fileData.do) | 편의점 19곳 | 2026-10-30 |
+
+AI 답 수는 품질이나 판매 순위가 아닙니다. 어떤 약을 먹을지는 알려 주지 않습니다.
+
+## 아직 없는 것
+
+- GenRank.com API 연결. 지금 값은 질문 화면에서 읽어 `site/data.js`에 옮겨 적었습니다.
+- 내 위치에서 가까운 편의점. [전국 판매업소 API](https://www.data.go.kr/data/15154791/openapi.do)를 붙일 계획입니다.
+- 앱 안에서 보는 문 연 약국. 지금은 응급의료포털로 연결합니다.
+
+## 실행
+
+```bash
+python3 -m http.server 8792 --directory site
+```
+
+`main`에 올리면 GitHub Actions가 `site/`를 GitHub Pages에 배포합니다.
+
+## 에이전트
+
+`.claude/agents/`의 98개는 작업을 돕는 Claude Code 에이전트입니다. 대부분 [agency-agents](https://github.com/msitarzewski/agency-agents)(MIT)를 한국어로 옮긴 것이며, 라이선스는 `.claude/agents-LICENSE`에 있습니다.
