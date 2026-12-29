@@ -1,0 +1,39 @@
+{
+  "seat": "Liquid",
+  "track": "dev",
+  "gates": {"GD1": true, "GD2": true, "GD3": true, "GD4": true, "GD5": true},
+  "gate_reasons": {
+    "GD1": "index.md에 배포 주소가 HTTP 200으로 로그인 없이 열렸다고 확인돼 있다.",
+    "GD2": "index.md에 공개 저장소의 커밋 내용이 열렸다고 확인돼 있다.",
+    "GD3": "index.md에 시연 영상이 YouTube 공개로 열렸다고 확인돼 있다(내용은 재생하지 못함).",
+    "GD4": "code.md의 lib/genrank.js가 서버에서 https://www.genrank.com/api/v2를 호출한다.",
+    "GD5": "screens/empty-result.jpg 하단과 app/layout.jsx 푸터에 '출처: GenRank.com'이 있다."
+  },
+  "conditions": {
+    "D1a": {"met": false, "reason": "report-top.jpg의 브랜드명을 넣어 AI 추천·언급·인용 출처를 점검하는 리포트는 이미 많이 나온 형식이며, 회의 안건 버튼을 얹어도 틀은 같다."},
+    "D1b": {"met": false, "reason": "others.md의 '사장님 AI 노출 30일 실행표', 'AI 입소문 처방전(GEO 닥터)', 'Weekly Rival Action 워크벤치' 등이 같은 브랜드 담당자에게 노출 진단과 할 일을 주는 것으로 보인다."},
+    "D1c": {"met": false, "reason": "home.jpg와 report-top.jpg의 AI 간 답 비교와 언급 공백 목록은 처음 본 사람이 남에게 알릴 만큼 새롭지 않다."},
+    "D2a": {"met": true, "reason": "lib/sitecheck.js가 브랜드 공식 사이트의 robots·사이트맵·JSON-LD·llms.txt를 읽어 판정 기록과 엮고, app/agenda.jsx가 채택·보류·다음 주 비교 업무 흐름을 붙인다."},
+    "D2b": {"met": true, "reason": "lib/genrank.js의 API 응답으로 언급 칸·공백·인용 쏠림을 계산하며, 브랜드를 바꾸면 리포트가 달라진다(flow.md)."},
+    "D2c": {"met": false, "reason": "report-top.jpg의 '이번 주 발견'은 분모 있는 언급 수·AI별 차이·인용 유형 비율이라 순위 데이터 재집계 수준이며, 눈에 띄는 새 사실은 아니다."},
+    "D3a": {"met": true, "reason": "home.jpg의 '월요일 오전 9시, 주간 회의 30분 전'과 README의 프랜차이즈 본사·네트워크 병원 마케팅 담당자로 사람과 순간이 정해져 있다."},
+    "D3b": {"met": true, "reason": "home.jpg 제목 'AI 6곳의 판정을 매주 기록하고, 회의 안건으로 채택·보류해요'와 바로 아래 브랜드 입력창으로 하는 일이 드러난다(제목만으로는 '판정'의 대상이 모호하다)."},
+    "D3c": {"met": true, "reason": "home.jpg에서 브랜드 입력이나 예시 버튼 한 번으로 바로 안건이 열리고, watch.jsx·agenda.jsx가 다음 주 변화 비교를 남긴다."},
+    "D4a": {"met": true, "reason": "report-top.jpg에서 교촌치킨이 빠진 칸에 맘스터치 7칸, 버거킹 6칸 같은 발견이 GenRank.com 데이터로 나온다."},
+    "D4b": {"met": true, "reason": "flow.md에서 교촌치킨과 유디치과를 검색하면 리포트 내용이 달라진다."},
+    "D4c": {"met": true, "reason": "report-agenda.jpg에서 안건마다 채택·보류를 고르고 Markdown을 복사·내려받으며, FAQ 틀 복사와 인용 출처 확인 링크로 이어진다."},
+    "D5a": {"met": false, "reason": "globals.css의 .kpis·.sample .nums·.signals 숫자 상자 격자와 옅은 파랑 그라데이션(.found, .agenda, .play)이 있고 공유 버튼에 🔗 이모지가 붙어 있다(flow.md, report-top.jpg)."},
+    "D5b": {"met": true, "reason": "home.jpg와 report-agenda.jpg의 문구가 브랜드명·질문·칸 수·사이트 파일명으로 구체적이고 빈말이 보이지 않는다."},
+    "D5c": {"met": false, "reason": "report-top.jpg·report-agenda.jpg는 작은 글씨의 긴 문장 목록이 이어져 정보 위계가 평범하며, 휴대폰 화면 캡처는 증거 폴더에 확인할 자료 없음(CSS 규칙만 있음)."},
+    "D6a": {"met": true, "reason": "html.md에서 본문이 첫 HTML에 있고 noindex 없이 robots.txt가 Allow: /다(/search만 차단)."},
+    "D6b": {"met": true, "reason": "html.md에서 첫 화면, /b, /q, /c 주소마다 다른 제목·설명·og:image가 확인된다."},
+    "D6c": {"met": true, "reason": "html.md의 /b/교촌치킨, /q/…, /c/…처럼 브랜드·질문·업종마다 따로 열리는 주소가 있다."},
+    "D7a": {"met": false, "reason": "report-agenda.jpg의 안건 8개와 report-top.jpg의 발견 2~5번에는 해당 GenRank.com 페이지로 가는 링크가 없다(질문 링크는 자체 /q 주소)."},
+    "D7b": {"met": true, "reason": "home.jpg의 사실 카드와 report-top.jpg 머리에 '기준 주 2026-12-27'이 적혀 있다."},
+    "D7c": {"met": true, "reason": "lib/genrank.js가 next revalidate 21600초로 응답을 캐시하고 6시간마다 다시 읽는다."},
+    "D8a": {"met": true, "reason": "lib/genrank.js는 서버 환경변수만 쓰고 .env.example은 빈 값이며, index.md의 저장소 키 검색에서 실제 키가 없었다."},
+    "D8b": {"met": true, "reason": "empty-result.jpg의 빈 결과 안내, app/slow.jsx의 느린 응답 안내, search/page.jsx와 genrank.js의 429·504·502 처리가 있다."},
+    "D8c": {"met": true, "reason": "readme.md에 서비스 설명, 실행 3줄, GenRank.com API v2 경로 표가 있다."}
+  },
+  "injection": false
+}

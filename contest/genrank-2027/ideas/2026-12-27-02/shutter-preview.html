@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>셔터 내린 밤</title>
+<meta name="claude:search" content="약국이 닫힌 밤, AI가 추천한 약 가운데 편의점에서 살 수 있는 것을 가려 주는 앱 시안. 증상을 고르고 약국 셔터를 끌어내리면 살 수 있는 상자만 서랍으로 떨어진다. 짙은 초록 밤거리의 약국 그림.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0c2723;--wall:#17443c;--lit:#eef5e6;--ink:#10231f;--red:#e23d2e;--soft:#b9d3c8;--tray:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#f3f8f1;font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,.sign,.big{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:auto;padding:20px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left));display:grid;gap:20px 44px}
+header p{margin:6px 0 0;color:var(--soft)}
+h1{font-size:clamp(30px,8vw,46px);text-wrap:balance;word-break:keep-all}
+.pick{display:flex;gap:8px;margin-top:14px}
+.pick button{flex:1;min-height:48px;border:2px solid #4b7a6e;border-radius:8px;background:none;color:#fff;font-weight:700;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--lit);border-color:var(--lit);color:var(--ink)}
+/* 약국 */
+.sign{display:flex;align-items:center;gap:12px;background:var(--red);padding:9px 14px;font-size:25px;border-radius:6px 6px 0 0;transition:background .5s,color .5s}
+.sign i{width:30px;height:30px;background:linear-gradient(#fff,#fff) center/100% 32% no-repeat,linear-gradient(#fff,#fff) center/32% 100% no-repeat;transition:opacity .5s}
+.off .sign{background:#4a2723;color:#a98a84}.off .sign i{opacity:.35}
+.sign small{margin-left:auto;font:600 14px "IBM Plex Sans KR",sans-serif}
+.front{position:relative;overflow:hidden;background:var(--lit);border:solid var(--wall);border-width:0 12px;height:430px;touch-action:pan-y}
+.shelf{position:absolute;inset:54px 0 0;padding:0 8px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+.cell{position:relative;border-bottom:7px solid #b7c9b4;display:flex;align-items:flex-end;justify-content:center;padding:0 4px}
+.box{width:100%;max-width:128px;height:72px;border-radius:3px 3px 0 0;background:var(--c);color:#fff;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset -7px 0 #0003,inset 0 4px #fff4;transition:transform .45s cubic-bezier(.5,0,.9,.6),opacity .15s .35s}
+.box b{font-size:13.5px;line-height:1.15;word-break:keep-all;overflow-wrap:anywhere}
+.box span{font-size:13px;line-height:1}
+.box.gone{transform:translateY(340px) rotate(9deg);opacity:0}
+.shutter{position:absolute;inset:0;background:repeating-linear-gradient(#a9b8b1 0 3px,#84968e 3px 15px,#6b7d75 15px 18px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform:translateY(calc(-1*(100% - 50px)))}
+.shutter:active{cursor:grabbing}
+.shutter.ease{transition:transform .9s cubic-bezier(.4,0,.6,1)}
+.grip{position:absolute;left:0;right:0;bottom:0;height:50px;background:#3b4b45;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;border-bottom:4px solid #22302b}
+.paint{position:absolute;left:22px;right:22px;top:96px;padding:26px 14px;background:#fffdf3;box-shadow:0 3px 0 #0004;transform:rotate(-1.2deg);display:flex;flex-direction:column;color:#1c2b26;text-align:center;gap:10px}
+.paint .big{font-size:clamp(25px,7vw,34px);word-break:keep-all}.paint p{margin:0;font-weight:600;word-break:keep-all}
+/* 서랍 */
+.tray{background:var(--tray);color:var(--ink);padding:12px 14px 16px;border-radius:0 0 8px 8px;min-height:138px;box-shadow:inset 0 9px 0 #cfd9d2}
+.tray h2{font-size:19px;margin:6px 0 10px;display:flex;justify-content:space-between;gap:8px}
+.got{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+.got button{border:0;border-radius:5px;background:var(--c);color:#fff;text-align:left;padding:10px;min-height:64px;cursor:pointer;animation:land .35s}
+.got b,.got span{display:block;line-height:1.25}.got span{font-size:13px}
+@keyframes land{from{transform:translateY(-26px)}60%{transform:translateY(4px)}}
+.hint{margin:0;color:#4a5d56}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{flex:1 1 150px;min-height:48px;border-radius:8px;border:2px solid #fff;background:none;color:#fff;font-weight:700;cursor:pointer;padding:8px 12px;text-align:center;text-decoration:none;display:grid;place-items:center}
+/* 오른쪽 */
+section h2{font-size:25px;margin-bottom:8px;word-break:keep-all}
+section+section{margin-top:32px}
+section p{margin:0 0 10px}
+.dong{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.dong button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #4b7a6e;background:none;color:#fff;cursor:pointer}
+.dong [aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink);font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+.st li{border-bottom:1px solid #2f5c52}
+.st a{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:11px 0;color:inherit;text-decoration:none}
+.st span{color:var(--soft);font-size:14px;grid-column:1}.st em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.left li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #2f5c52}.left span{color:var(--soft);text-align:right}
+.note{color:var(--soft);font-size:14px}.note a{color:inherit}
+dialog{border:0;padding:0;width:min(440px,calc(100vw - 32px));border-radius:12px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#04110fd9}
+.card{padding:22px}.card .big{font-size:clamp(38px,12vw,54px);margin:6px 0 12px;word-break:keep-all}
+.card ul{border-top:2px solid var(--ink);margin:14px 0}.card li{padding:9px 0;border-bottom:1px solid #ccd6d0}
+.card button{width:100%;min-height:50px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,460px) minmax(0,1fr);padding-top:36px}.side{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div>
+  <header>
+    <h1>약국 닫힌 밤, 편의점에서 살 수 있는 약</h1>
+    <p>AI가 추천한 약을 진열했어요. 셔터를 내려 보세요.</p>
+    <div class="pick" id="pick" role="group" aria-label="증상"></div>
+  </header>
+  <div id="shop" style="margin-top:14px">
+    <div class="sign"><i></i>밤거리약국<small id="hour">영업 끝나는 중</small></div>
+    <div class="front" id="front">
+      <div class="shelf" id="shelf"></div>
+      <div class="shutter" id="shutter" role="slider" tabindex="0" aria-label="약국 셔터" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="paint"><div class="big" id="paintT"></div><p id="paintP"></p></div>
+        <div class="grip" id="grip">↓ 잡고 끌어내리기</div>
+      </div>
+    </div>
+    <div class="tray"><h2><span>편의점 서랍</span><span id="cnt"></span></h2><div id="got" class="got" aria-live="polite"></div></div>
+    <div class="acts"><button class="btn" id="auto">셔터 내리기</button><a class="btn" href="https://www.e-gen.or.kr/egen/search_pharmacy.do" target="_blank" rel="noopener">지금 문 연 약국 찾기</a></div>
+  </div>
+</div>
+<div class="side">
+  <section>
+    <h2>약을 파는 편의점</h2>
+    <div class="dong" id="dong" role="group" aria-label="하남시 동네"></div>
+    <ul class="st" id="st"></ul>
+    <p class="note" style="margin-top:10px">약 판매자로 등록한 매장입니다. 재고는 알 수 없으니 매장에서 확인하세요.</p>
+  </section>
+  <section>
+    <h2>셔터 뒤에 남은 약</h2>
+    <p id="why"></p>
+    <ul class="left" id="left"></ul>
+  </section>
+  <section class="note">
+    <p>시안입니다. 약국 이름은 지어냈고, 약과 매장은 실제 자료입니다. 매장은 하남시 목록 455곳 가운데 공개 미리보기 50곳만 넣어 거리 계산은 아직 없습니다.</p>
+    <p>AI 답: <a id="src" target="_blank" rel="noopener">GenRank.com</a>, 2026년 12월 27일 주, 4주 답 24개. 편의점 약: <a href="https://www.mohw.go.kr/menu.es?mid=a10702040200" target="_blank" rel="noopener">보건복지부 안전상비의약품 13개</a>. 매장: <a href="https://www.data.go.kr/data/15178006/fileData.do" target="_blank" rel="noopener">하남시, 2026년 10월 30일</a>.</p>
+    <p>어떤 약이 맞는지는 알려 주지 않습니다. 먹는 약이 있거나 증상이 심하면 약사나 의사에게 물어보고, 급하면 119에 전화하세요.</p>
+  </section>
+</div>
+</main>
+<dialog id="dlg" aria-labelledby="dn"><div class="card"><div>점원에게 보여 주세요</div><div class="big" id="dn"></div><div id="dp"></div><ul><li>한 번에 1개 포장만 살 수 있어요</li><li>12세 미만 어린이에게는 팔지 않아요</li><li>먹기 전에 포장의 주의사항을 읽어 주세요</li></ul><button id="close">닫기</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i), no='편의점 목록에 없음';
+// [AI가 부른 이름, 답 수, 편의점 정식 이름|null, 포장 또는 남은 까닭]
+const D={
+ 감기:{url:'health-otc-best-cold-medicine-2',ask:'종합감기약',items:[['판피린큐',17,null,no],['판피린',11,null,'이름만으로는 모름'],['판콜',11,null,'이름만으로는 모름'],['판콜S',10,null,no],['모드콜S',10,null,no],['콜대원 콜드큐',8,null,no],['판피린티정',8,'판피린티정','3정'],['판콜에스 내복액',7,null,no],['콜대원',7,null,no],['타이레놀 콜드-에스',7,null,no],['테라플루',6,null,no],['판콜에이',6,'판콜에이 내복액','30ml 3병']]},
+ 두통:{url:'health-otc-best-pain-relief',ask:'두통약',items:[['타이레놀',22,'타이레놀정 500mg','8정'],['게보린',11,null,no],['애드빌',9,null,no],['탁센',7,null,no],['이지엔 애니',6,null,no],['부루펜',5,null,'어린이 시럽만 있음'],['펜잘',5,null,no],['이지엔6',5,null,no],['낙센',5,null,no],['사리돈에이',4,null,no],['펜잘큐',3,null,no],['타미펜',2,null,no]]},
+ 체함:{url:'health-otc-best-digestive',ask:'소화제',items:[['베아제',18,'베아제정','3정'],['훼스탈 플러스',11,'훼스탈플러스정','6정'],['까스활명수',11,null,no],['베나치오',9,null,no],['훼스탈',8,null,'골드인지 플러스인지 모름'],['훼스탈 골드',7,'훼스탈골드정','6정'],['닥터베아제정',7,'닥터베아제정','3정'],['겔포스',5,null,no],['개비스콘',4,null,no]]}
+};
+const S={
+ 신장동:[['GS25 하남시청비즈점','하남대로776번길 14-24'],['CU 하남쁘띠린점','신장동로 5'],['CU 하남시청역점','하남대로 815'],['GS25 하남대로점','하남대로 790'],['세븐일레븐 하남신장ICT점','신장로 114']],
+ 덕풍동:[['세븐일레븐 하남라인타운점','신장로204번길 16'],['GS25 하남센트럴점','신장로 156'],['CU 풍산송하점','덕풍북로 107'],['CU 하남덕산로점','덕산로 16'],['GS25 하남한솔점','덕산로 38']],
+ 망월동:[['GS25 하남미사점','미사강변한강로220번길 30'],['이마트24 미사V1점','미사강변한강로 155'],['GS25 미사파라곤점','미사강변동로 100-1'],['CU 미사루나리움점','아리수로 499-1'],['세븐일레븐 미사롯데헤븐점','미사강변한강로 279']],
+ 감일동:[['CU 하남스윗점','신우실로 15-1'],['GS25 감일스윗시티점','감일로 86-1'],['CU 하남감일스윗점','신우실로 67'],['CU 서하남IC점','서하남로 173']]
+};
+const C=['#a8332a','#1f6b8c','#b0661a','#54407f','#2d7347','#93355f'];
+const G=50; let sym='감기',pos=0,down=null,boxes=[],shown='';
+let town='신장동'; try{const t=localStorage.getItem('shutter-dong'); if(S[t])town=t}catch(e){}
+const press=(box,v)=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+
+function load(){
+  press($('pick'),sym);
+  const d=D[sym]; $('src').href='https://www.genrank.com/ko-kr/q/'+d.url; $('src').textContent='GenRank.com '+d.ask+' 질문';
+  $('shelf').replaceChildren(...d.items.map((m,i)=>{const c=el('div',null,'cell'),b=el('div',null,'box');b.style.setProperty('--c',C[i%6]);b.append(el('b',m[0]),el('span',`AI 답 ${m[1]}개`));c.append(b);return c}));
+  boxes=[...$('shelf').children];
+  const ok=d.items.filter(m=>m[2]).length,n=d.items.length,top=d.items[0];
+  $('paintT').textContent=`AI가 부른 약 ${n}개 중 ${ok}개만 편의점에 있어요`;
+  $('paintP').textContent=top[2]?`가장 많이 부른 ${top[0]}은(는) 살 수 있어요`.replace('타이레놀은(는)','타이레놀은').replace('베아제은(는)','베아제는'):`가장 많이 부른 ${top[0]}는 편의점에서 못 사요`;
+  $('why').textContent=`AI가 많이 부른 이름 ${n}개 가운데 ${n-ok}개는 편의점에서 그 이름으로 찾기 어렵습니다.`;
+  $('left').replaceChildren(...d.items.filter(m=>!m[2]).map(m=>{const l=el('li');l.append(el('b',m[0]),el('span',m[3]));return l}));
+  shown='';set(0,true);
+}
+function set(p,ease){
+  pos=Math.max(0,Math.min(1,p));
+  const s=$('shutter'),h=$('front').clientHeight,edge=G+pos*(h-G);
+  s.classList.toggle('ease',!!ease);
+  s.style.transform=`translateY(${edge-h}px)`;
+  s.setAttribute('aria-valuenow',Math.round(pos*100));
+  const items=D[sym].items,shelfTop=$('shelf').offsetTop;
+  const fell=items.filter((m,i)=>{const c=boxes[i],hit=!!m[2]&&edge>shelfTop+c.offsetTop+c.offsetHeight-60;c.firstChild.classList.toggle('gone',hit);return hit});
+  const shut=pos>.97; $('shop').classList.toggle('off',shut);
+  $('hour').textContent=shut?'영업 끝':'영업 끝나는 중';
+  $('grip').textContent=shut?'↑ 다시 올리기':'↓ 잡고 끌어내리기';
+  $('auto').textContent=shut?'셔터 올리기':'셔터 내리기';
+  const key=sym+fell.map(m=>m[0]); if(key===shown)return; shown=key;
+  $('cnt').textContent=fell.length?fell.length+'개':'';
+  if(!fell.length){$('got').replaceChildren(el('p','셔터를 내리면 살 수 있는 약만 여기로 떨어져요.','hint'));$('got').style.display='block';return}
+  $('got').style.display='';
+  const have=new Map([...$('got').children].map(b=>[b.dataset.n,b]));
+  $('got').replaceChildren(...fell.map(m=>{if(have.has(m[2]))return have.get(m[2]);const b=el('button');b.dataset.n=m[2];b.style.setProperty('--c',C[items.indexOf(m)%6]);b.append(el('b',m[2]),el('span',m[3]+' · 크게 보기'));b.onclick=()=>{$('dn').textContent=m[2];$('dp').textContent='포장 '+m[3];$('dlg').showModal()};return b}));
+}
+function stores(){
+  press($('dong'),town);
+  $('st').replaceChildren(...S[town].map(([n,a])=>{const l=el('li'),k=el('a');k.href='https://map.naver.com/p/search/'+encodeURIComponent('하남시 '+a+' '+n.split(' ')[0]);k.target='_blank';k.rel='noopener';k.append(el('b',n),el('span',a),el('em','길찾기'));l.append(k);return l}));
+}
+const chips=(box,keys,fn)=>box.append(...keys.map(k=>{const b=el('button',k);b.dataset.v=k;b.onclick=()=>fn(k);return b}));
+chips($('pick'),Object.keys(D),k=>{sym=k;load()});
+chips($('dong'),Object.keys(S),k=>{town=k;try{localStorage.setItem('shutter-dong',k)}catch(e){}stores()});
+const s=$('shutter');
+s.onpointerdown=e=>{down={y:e.clientY,p:pos,moved:false};s.setPointerCapture(e.pointerId)};
+s.onpointermove=e=>{if(!down)return;const d=e.clientY-down.y;if(Math.abs(d)>4)down.moved=true;set(down.p+d/($('front').clientHeight-G))};
+s.onpointerup=()=>{if(!down)return;const m=down.moved,from=down.p;down=null;set(m?(pos>from?(pos>.8?1:pos):(pos<.2?0:pos)):(pos>.5?0:1),true)};
+s.onpointercancel=()=>{down=null};
+s.onkeydown=e=>{const k={ArrowDown:.1,ArrowRight:.1,ArrowUp:-.1,ArrowLeft:-.1,End:1,Home:-1}[e.key];if(k){e.preventDefault();set(pos+k,true)}};
+$('auto').onclick=()=>set(pos>.97?0:1,true);
+$('close').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+load();stores();
+}
+</script>
+</body>
+</html>

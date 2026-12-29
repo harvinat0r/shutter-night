@@ -1,0 +1,44 @@
+{
+  "seat": "Claude",
+  "gates": {
+    "GD1": true,
+    "GD2": true,
+    "GD3": true,
+    "GD4": true,
+    "GD5": true
+  },
+  "gate_reasons": {
+    "GD1": "index.md와 html.md에 배포 주소 HTTP 200, 로그인 없이 열림이라고 적혀 있다(curl 확인).",
+    "GD2": "index.md에 공개 저장소 커밋 내용이 열렸다고 적혀 있다. 커밋 페이지 자체는 증거 파일로 남아 있지 않아 index.md의 확인 기록을 근거로 했다.",
+    "GD3": "index.md에 YouTube 공개로 열린다고 적혀 있다(재생 내용은 확인 못 함).",
+    "GD4": "code.md의 lib/genrank.js가 https://www.genrank.com/api/v2 를 Bearer 키로 호출한다.",
+    "GD5": "code.md의 app/layout.jsx 푸터와 home-first-html.md 본문에 '출처: GenRank.com' 문구가 있다."
+  },
+  "conditions": {
+    "D1a": {"met": false, "reason": "브랜드를 넣으면 AI 추천·언급률·인용 출처를 점검하는 리포트와 AI 6곳의 다수와 다른 답 비교는 others.md의 'AI 노출 진단서', 'AI 추천 진단', '이견일치', 'AI 6대장 편향 판독기'와 같은 형식이다."},
+    "D1b": {"met": false, "reason": "others.md의 '우리 브랜드 AI 성적표', 'AI 추천 진단', 'CiteRay AI 추천과 인용 출처', 'AI 사각지대 X-Ray'가 같은 사용자에게 브랜드별 AI 노출 진단을 같은 방식으로 준다."},
+    "D1c": {"met": false, "reason": "'AI 6곳 판정 기록 + 공식 사이트 신호 교차'는 rubric 엄격도 기준점에서 '추천률 비교·인용 흐름도·지도의 조합(0/6)'에 가까워, 처음 보고 남에게 알릴 만큼 새롭다고 보기 어렵다."},
+    "D2a": {"met": true, "reason": "code.md의 lib/sitecheck.js가 GenRank 데이터 옆에 브랜드 공식 사이트의 robots.txt·sitemap.xml·JSON-LD·llms.txt를 직접 읽어 교차표를 만들고, app/agenda.jsx가 회의 안건 채택·보류와 다음 주 비교로 업무 흐름을 잇는다."},
+    "D2b": {"met": true, "reason": "code.md의 app/search/page.jsx가 /entities/search 응답의 entities를 목록으로 그대로 그리고, flow.md에서 교촌치킨과 유디치과로 브랜드를 바꾸면 리포트 수치가 달라진다(지어낸 고정 데이터가 아님). 판정 로직 파일 lib/analyze.js는 증거에 없어 화면 관찰을 근거로 했다."},
+    "D2c": {"met": true, "reason": "home-first-html.md에서 교촌치킨 'AI 6곳 중 6곳 언급'과 'kyochon.com 공개 신호 1/4·봇 차단 0/6'을 분모와 함께 보여 주고, 다수와 다른 AI는 네이버 AI탭 3/6처럼 근거 수치를 붙인다."},
+    "D3a": {"met": true, "reason": "home-first-html.md와 flow.md에 쓰는 사람(프랜차이즈 본사·네트워크 병원 마케터)과 '월요일 오전 9시, 주간 회의 30분 전'이라는 여는 순간이 구체적으로 적혀 있다."},
+    "D3b": {"met": true, "reason": "home-first-html.md 첫 화면 제목이 'AI 6곳의 판정을 매주 기록하고, 회의 안건으로 채택·보류해요'로 무엇을 하는 서비스인지 한 줄로 알린다."},
+    "D3c": {"met": true, "reason": "home-first-html.md에서 검색창과 예시 버튼이 첫 화면에 있고, app/agenda.jsx의 AgendaShelf와 app/watch.jsx가 지난 회의 안건과 관심 브랜드를 localStorage에 남겨 다음 주 숫자 변화를 다시 보여 준다."},
+    "D4a": {"met": true, "reason": "screens/report-top.jpg의 '이번 주 발견'(교촌치킨이 빠진 칸에서 맘스터치 7칸, 버거킹 6곳 언급)이 실제 GenRank 데이터로 나온 결과다."},
+    "D4b": {"met": true, "reason": "flow.md에서 브랜드를 교촌치킨에서 유디치과로 바꾸면 리포트 내용이 달라진다고 확인했고, 검색 결과 목록도 입력값에 따라 달라진다(code.md app/search/page.jsx)."},
+    "D4c": {"met": true, "reason": "screens/report-agenda.jpg에서 안건마다 채택·보류·담당을 고르고 Markdown으로 복사할 수 있어, 결과를 보고 할 일을 화면 안에서 바로 이어 할 수 있다."},
+    "D5a": {"met": false, "reason": "지표 카드와 예시 카드가 숫자 상자 3열 격자(globals.css의 .kpis, .sample .nums)이고, flow.md에 공유 버튼에 이모지 🔗가 붙어 있다고 적혀 있어 흔한 AI 디자인 요소가 남아 있다."},
+    "D5b": {"met": true, "reason": "home-first-html.md와 README의 화면 문구가 '교촌치킨', '유디치과', '26. 12. 25. 오후 2:19 계산', 'kyochon.com 공개 신호 1/4'처럼 이 서비스에 맞게 구체적이고, '한눈에', 'AI 기반', '인사이트' 같은 빈말은 화면 문구에서 찾지 못했다."},
+    "D5c": {"met": false, "reason": "휴대폰 화면은 직접 확인하지 못했고(flow.md), 증거에 있는 것은 globals.css의 640px 이하 규칙뿐이라 '눈에 띄게 높다'는 판단을 할 자료가 없다."},
+    "D6a": {"met": true, "reason": "html.md에서 배포 주소가 HTTP 200이고 noindex가 없으며, home-first-html.md처럼 첫 HTML에 본문이 들어 있다(robots.txt는 /search만 막는다)."},
+    "D6b": {"met": false, "reason": "/b, /c, /q 주소에는 제목·설명·og:image가 있다고 html.md에 적혀 있으나, code.md의 app/search/page.jsx는 title과 robots noindex만 있고 description과 og:image가 없어 '페이지마다'를 모두 충족하지 못한다."},
+    "D6c": {"met": true, "reason": "html.md와 README 주소 체계에서 /b/[브랜드], /c/[업종], /q/[질문]이 각각 독립 주소로 열린다(예: /q/restaurant-brands-best-general-3)."},
+    "D7a": {"met": false, "reason": "첫 화면 사실 카드(home-first-html.md)와 리포트 머리의 'GenRank.com에서 교촌치킨 보기'에는 링크가 있지만, 판정 기록 표와 공백 표·질문 페이지에 같은 링크가 있는지는 증거에 없어 '데이터를 보여 주는 곳마다'를 확인하지 못했다."},
+    "D7b": {"met": true, "reason": "home-first-html.md의 '기준 주 2026-12-20', screens/report-top.jpg의 '기준 주 2026-12-27'처럼 데이터 옆에 측정 주가 적혀 있다."},
+    "D7c": {"met": true, "reason": "code.md의 lib/genrank.js가 next: { revalidate: 21600 }로 응답을 6시간마다 다시 읽고, app/agenda.jsx가 기준 주가 바뀌면 지난 주 숫자와 비교한다."},
+    "D8a": {"met": true, "reason": "code.md의 lib/genrank.js가 GENRANK_API_KEY를 서버 환경변수로만 읽고 브라우저로 보내지 않으며, .env.example은 빈 값이고 index.md의 키 검색에서 실제 키 값이 나오지 않았다."},
+    "D8b": {"met": true, "reason": "code.md의 app/search/page.jsx가 빈 결과 문구와 429 한도 안내를 보여 주고, lib/genrank.js가 504 타임아웃·502 연결 실패를 구분하며, app/slow.jsx가 기다린 초와 단계별 안내를 준다."},
+    "D8c": {"met": true, "reason": "readme.md에 무엇인지, 실행 3줄(npm install·cp .env.example·npm run dev), 'GET /api/v2/...' API 경로 표가 있다."}
+  },
+  "injection": false
+}

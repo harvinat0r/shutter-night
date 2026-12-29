@@ -1,9 +1,10 @@
 {
   const $ = id => document.getElementById(id);
-  const COLORS = ['#c23a2e', '#1f6f9c', '#a85a12', '#5b4490', '#2f7a46', '#a03562'];
-  const GRIP = 52;
-  let symptom = '감기', pos = 0, drag = null, cells = [], shown = null, town = '신장동';
-  try { const t = localStorage.getItem('dong'); if (STORES[t]) town = t; } catch {}
+  const GRIP = 50;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let symptom = DRUGS[store.get('symptom')] ? store.get('symptom') : '감기';
+  let town = STORES[store.get('dong')] ? store.get('dong') : '신장동';
+  let pos = 0, drag = null, cells = [], shown = null;
 
   const el = (tag, text, cls) => {
     const e = document.createElement(tag);
@@ -11,33 +12,31 @@
     if (cls) e.className = cls;
     return e;
   };
+  // pill()은 data.js의 고정 값으로만 SVG를 만든다
+  const drug = (look, px) => { const d = el('div', null, 'drug'); d.innerHTML = pill(LOOK[look], px); return d; };
   const press = (box, v) => [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   const chips = (box, keys, fn) => box.append(...keys.map(k => {
     const b = el('button', k); b.type = 'button'; b.dataset.v = k; b.onclick = () => fn(k); return b;
   }));
-  const carton = (tag, i, name, foot) => {
-    const b = el(tag, null, 'box k' + i % 3);
-    b.style.setProperty('--c', COLORS[i % COLORS.length]);
-    b.append(el('b', name), el('span', foot));
-    return b;
-  };
 
   function load() {
     press($('pick'), symptom);
-    const { slug, items, note } = DRUGS[symptom], ok = items.filter(m => m[2]).length;
+    const { slug, items, note } = DRUGS[symptom], sold = items.filter(m => m[3]).length;
     $('src').href = 'https://www.genrank.com/ko-kr/q/' + slug;
-    $('shelf').replaceChildren(...items.map((m, i) => {
-      const c = el('div', null, 'cell'); c.append(carton('div', i, m[0], `AI 답 ${m[1]}개`)); return c;
+    $('shelf').replaceChildren(...items.map(([name, count, look]) => {
+      const c = el('div', null, 'item'), t = el('div', null, 'tag');
+      t.append(el('b', name), el('i', count)); c.append(drug(look, 2.9), t); return c;
     }));
     cells = [...$('shelf').children];
-    $('paperT').textContent = `AI가 부른 약 ${items.length}개 중 편의점에 있는 건 ${ok}개`;
+    $('paperT').textContent = `AI가 부른 약 ${items.length}개 중`;
+    $('paperN').textContent = sold + '개';
     $('paperP').textContent = note;
-    $('leftN').textContent = items.length - ok + '개';
-    $('left').replaceChildren(...items.filter(m => !m[2]).map(m => {
-      const l = el('li'); l.append(el('b', m[0]), el('span', m[3])); return l;
+    $('leftN').textContent = items.length - sold + '개';
+    $('left').replaceChildren(...items.filter(m => !m[3]).map(m => {
+      const l = el('li'); l.append(el('b', m[0]), el('span', m[4] || (m[2] ? '편의점 목록에 없음' : '이름만으로는 모름'))); return l;
     }));
     shown = null;
-    move(0, true);
+    move(pos, true);
   }
 
   function move(p, ease) {
@@ -45,32 +44,46 @@
     const h = $('front').clientHeight, edge = GRIP + pos * (h - GRIP), s = $('shutter');
     s.classList.toggle('ease', !!ease);
     s.style.transform = `translateY(${edge - h}px)`;
-    s.setAttribute('aria-valuenow', Math.round(pos * 100));
     const items = DRUGS[symptom].items, top = $('shelf').offsetTop;
     const fell = items.filter((m, i) => {
-      const hit = !!m[2] && edge > top + cells[i].offsetTop + 34;
-      cells[i].firstChild.classList.toggle('gone', hit);
+      const hit = !!m[3] && edge > top + cells[i].offsetTop + 20;
+      cells[i].classList.toggle('gone', hit);
       return hit;
-    });
+    }).map(m => m[3]);
     const shut = pos > .97;
+    s.setAttribute('aria-valuenow', Math.round(pos * 100));
+    s.setAttribute('aria-valuetext', shut ? '닫힘' : pos < .03 ? '열림' : '일부 내림');
     $('bld').classList.toggle('shut', shut);
     $('bld').classList.toggle('open', fell.length > 0);
     $('hour').textContent = shut ? '영업 끝' : '영업 중';
-    $('grip').textContent = shut ? '위로 올리기' : '아래로 끌어내리기';
+    $('grip').textContent = shut ? '셔터 올리기' : '셔터를 내려 보세요';
     $('auto').textContent = shut ? '셔터 올리기' : '셔터 내리기';
-    const key = fell.map(m => m[2]).join();
+    $('cvT').textContent = fell.length ? '눌러서 크게 보기' : '24시간';
+    const say = shut ? `${symptom}. AI가 부른 약 ${items.length}개 중 편의점에 있는 약은 ${fell.length}개: ${fell.map(k => SOLD[k].name).join(', ')}` : '';
+    if ($('say').textContent !== say) $('say').textContent = say;
+    const key = fell.join();
     if (key === shown) return;
-    const more = shown !== null && key.length > shown.length;
+    if (drag && shown !== null && key.length > shown.length) navigator.vibrate?.(18);
     shown = key;
-    if (more && drag) navigator.vibrate?.(18);
-    const have = new Map([...$('got').children].map(b => [b.dataset.n, b]));
-    $('got').replaceChildren(...fell.map(m => {
-      if (have.has(m[2])) return have.get(m[2]);
-      const b = carton('button', items.indexOf(m), m[2], '크게 보기');
-      b.type = 'button'; b.dataset.n = m[2];
-      b.onclick = () => { $('dn').textContent = m[2]; $('dp').textContent = m[3] + ' 포장'; $('dlg').showModal(); };
-      return b;
+    const have = new Map([...$('got').children].map(b => [b.dataset.k, b]));
+    $('got').replaceChildren(...fell.map(k => {
+      if (have.has(k)) return have.get(k);
+      const b = el('button'), { name, look } = SOLD[k], t = el('b');
+      b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-label', name + ' 크게 보기');
+      // 긴 이름은 뜻이 끊기는 자리에서만 줄을 바꾼다
+      name.split(/(?<=훼스탈|닥터|판콜에이|타이레놀정)/).forEach((part, i) => { if (i) t.append(el('wbr')); t.append(part); });
+      b.append(drug(look, 4), t); b.onclick = () => show(k); return b;
     }));
+  }
+
+  function show(k) {
+    const { name, look, n, unit, type, ing } = SOLD[k], { mm } = LOOK[look];
+    $('dn').textContent = name;
+    $('dp').textContent = `${type} · ${n}${unit}`;
+    $('db').innerHTML = pill(LOOK[look], mm ? (n > 6 ? 3.7 : 4.4) : 7).repeat(n);
+    $('ds').textContent = mm ? `실제 알약 크기 ${mm[0]} × ${mm[1]}mm` : '병 모양은 실제와 다를 수 있어요';
+    $('di').textContent = ing ? `${ing}이 든 약이에요. 같은 성분이 든 다른 약과 함께 먹지 않도록 약사에게 물어보세요.` : '';
+    $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
 
   function stores() {
@@ -83,31 +96,35 @@
     }));
   }
 
-  chips($('pick'), Object.keys(DRUGS), k => { symptom = k; load(); });
-  chips($('dong'), Object.keys(STORES), k => { town = k; try { localStorage.setItem('dong', k); } catch {} stores(); });
+  chips($('pick'), Object.keys(DRUGS), k => { symptom = k; store.set('symptom', k); load(); });
+  chips($('dong'), Object.keys(STORES), k => { town = k; store.set('dong', k); stores(); });
 
-  const s = $('shutter'), calm = () => s.classList.remove('nudge');
-  s.onpointerdown = e => { calm(); drag = { y: e.clientY, from: pos, moved: false }; s.setPointerCapture(e.pointerId); };
-  s.onpointermove = e => {
+  // 끌기는 손잡이에서만 받는다. 셔터 면에서는 화면이 그대로 스크롤된다
+  const s = $('shutter'), g = s.querySelector('.grip'), calm = () => s.classList.remove('nudge');
+  const toggle = () => { calm(); move(pos > .5 ? 0 : 1, true); };
+  g.onpointerdown = e => { calm(); drag = { y: e.clientY, from: pos, moved: false }; g.setPointerCapture(e.pointerId); };
+  g.onpointermove = e => {
     if (!drag) return;
     const d = e.clientY - drag.y;
     if (Math.abs(d) > 4) drag.moved = true;
     move(drag.from + d / ($('front').clientHeight - GRIP));
   };
-  s.onpointerup = () => {
+  g.onpointerup = () => {
     if (!drag) return;
     const { moved, from } = drag;
-    const to = !moved ? (pos > .5 ? 0 : 1) : pos > from ? (pos > .8 ? 1 : pos) : (pos < .2 ? 0 : pos);
-    move(to, true); drag = null;
+    drag = null;
+    if (!moved) toggle();
+    else move(pos > from ? (pos > .8 ? 1 : pos) : (pos < .2 ? 0 : pos), true);
   };
-  s.onpointercancel = () => { drag = null; };
+  g.onpointercancel = () => { if (drag) { const { from } = drag; drag = null; move(from, true); } };
   s.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); return; }
     const step = { ArrowDown: .1, ArrowRight: .1, ArrowUp: -.1, ArrowLeft: -.1, End: 1, Home: -1 }[e.key];
     if (step) { e.preventDefault(); calm(); move(pos + step, true); }
   };
   $('auto').onclick = () => { calm(); move(pos > .97 ? 0 : 1, true); };
   $('close').onclick = () => $('dlg').close();
-  $('go').onclick = () => { $('dlg').close(); $('where').scrollIntoView(); };
+  $('go').onclick = () => { $('dlg').close(); $('whereT').focus({ preventScroll: true }); $('where').scrollIntoView(); };
   $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 
   const h = new Date().getHours();

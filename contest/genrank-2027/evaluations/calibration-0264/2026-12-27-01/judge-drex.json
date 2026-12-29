@@ -1,0 +1,44 @@
+{
+  "seat": "Drex",
+  "gates": {
+    "GD1": true,
+    "GD2": true,
+    "GD3": true,
+    "GD4": true,
+    "GD5": true
+  },
+  "gate_reasons": {
+    "GD1": "index.md 기록에 배포 주소 HTTP 200·로그인 없이 열림, home-first-html.md·html.md의 curl 확인과 일치한다.",
+    "GD2": "index.md 기록에 공개 저장소의 커밋 내용이 열린다고 되어 있다(증거 폴더 안에서 직접 재확인은 하지 않았다).",
+    "GD3": "index.md 기록에 YouTube 공개 링크가 열린다고 되어 있다(재생 내용은 확인하지 못했다).",
+    "GD4": "lib/genrank.js 1~56행 gr()가 https://www.genrank.com/api/v2 를 Bearer 키로 호출하고 응답 body를 반환한다.",
+    "GD5": "app/layout.jsx 푸터(code.md 486~490행)에 '출처: GenRank.com' 문구가 모든 페이지에 붙고, home-first-html.md에도 같은 문구가 보인다."
+  },
+  "conditions": {
+    "D1a": {"met": false, "reason": "브랜드명을 넣으면 AI 6곳의 언급·인용 출처를 진단하는 리포트 형식(report-top.jpg)이라 others.md의 'AI 노출 진단서·AI 추천 진단·AI 사각지대 X-Ray' 계열과 같은 형식이다."},
+    "D1b": {"met": false, "reason": "브랜드 AI 가시성과 인용 출처를 보여 주는 결과를 같은 사용자(브랜드 마케터)에게 주며, others.md의 'GenRank Brand Radar AI 브랜드 가시성 비교 대시보드', 'CiteRay AI 추천과 인용 출처 한눈에'와 겹친다."},
+    "D1c": {"met": false, "reason": "처음 본 사람이 남에게 알릴 만큼 새롭다고 보기 어렵다. 브랜드 진단에 AI 간 불일치 비교를 더한 것으로, others.md의 'AI 6대장 편향 판독기', '이견일치'와 같은 축이다(report-top.jpg 5번 '혼자 다른 AI')."},
+    "D2a": {"met": true, "reason": "GenRank 데이터를 공식 사이트 공개 신호(lib/sitecheck.js: robots·사이트맵·JSON-LD·llms.txt)와 엮고, 발견을 회의 안건 채택·보류·담당·Markdown 내보내기 흐름(app/agenda.jsx)으로 연결한다(home.jpg 사실 카드 '판정 기록 × 공식 사이트')."},
+    "D2b": {"met": true, "reason": "lib/genrank.js gr()가 API 응답 body를 그대로 돌려주고, flow.md에서 브랜드를 바꾸면 교촌치킨·유디치과 리포트 내용이 달라짐을 확인했으며 코드에 적힌 브랜드 데이터는 보이지 않는다. 다만 응답을 판정으로 바꾸는 lib/analyze.js와 리포트 페이지 코드는 증거에 없어 그 구간은 readme 설명에 기대었다."},
+    "D2c": {"met": true, "reason": "'Claude만 In-N-Out Burger', '네이버 AI탭 2/3' 같은 다수와 다른 답을 분모와 함께 근거로 보여 준다(report-top.jpg 5번, home.jpg 사실 카드). 순위표에서는 안 보이는 칸별 AI 차이라는 점에서 엄격도 기준점의 충족 예에 가깝다."},
+    "D3a": {"met": true, "reason": "첫 화면 태그 '월요일 오전 9시, 주간 회의 30분 전'과 쓰는 사람(프랜차이즈 본사·네트워크 병원 마케터)을 구체적으로 정했다(home.jpg, home-first-html.md '누가, 언제 여나요')."},
+    "D3b": {"met": true, "reason": "첫 화면 제목 'AI 6곳의 판정을 매주 기록하고, 회의 안건으로 채택·보류해요'가 무엇을 하는 서비스인지 한 줄로 알린다(home.jpg)."},
+    "D3c": {"met": true, "reason": "검색창과 '교촌치킨 회의 안건' 바로 열기 버튼이 첫 화면에서 바로 동작하고, 매주 바뀌는 기록과 지난 회의 안건 목록(app/agenda.jsx AgendaShelf)이 다시 올 이유가 된다. 다만 첫 화면 아래 설명 문단이 많아 엄격도 기준점의 미충족 예와 헷갈려 판단이 어려웠다."},
+    "D4a": {"met": true, "reason": "데모에서 실제 API 데이터로 '교촌치킨이 빠진 칸에서 맘스터치 7칸', '버거킹 AI 6곳 모두 언급' 같은 발견을 낸다(report-top.jpg 1·2번)."},
+    "D4b": {"met": true, "reason": "브랜드 이름이나 웹사이트 주소 입력(home.jpg 검색창, ?site= 파라미터)에 따라 리포트 내용이 달라진다(flow.md에서 교촌치킨·유디치과 확인)."},
+    "D4c": {"met": true, "reason": "발견마다 채택·보류·담당을 고르고 바로 해 볼 것(FAQ 틀 복사, 인용 출처 검색 링크, robots 허용 줄 복사)을 화면에서 이어서 실행할 수 있다(app/agenda.jsx, flow.md 4번). 최종 행동이 복사·내려받기라 엄격도 기준점과 비교해 판단이 어려웠다."},
+    "D5a": {"met": false, "reason": "리포트 머리의 '🔗 리포트 링크 공유' 버튼에 이모지 아이콘이 붙어 있고(report-top.jpg), 실제 데이터 카드가 숫자 상자 3칸 격자(6/6, 27/192, 11/18)로 짜여 있다(home-first-html.md, globals.css .sample .nums)."},
+    "D5b": {"met": true, "reason": "화면 문구가 식당 이름·칸 수·기준 주로 구체적이고, '한눈에', '인사이트', 'AI 기반', '스마트한' 같은 빈말은 증거 어디에서도 찾지 못했다(증거 폴더 전체 검색)."},
+    "D5c": {"met": false, "reason": "휴대폰(390px) 화면 캡처와 직접 확인이 증거에 없다(flow.md: 창을 줄이지 못해 확인 못 함). 640px CSS 규칙만 있어 눈에 띄는 완성도를 확인할 자료가 없다."},
+    "D6a": {"met": true, "reason": "배포 주소 첫 HTML에 본문이 들어 있고 noindex가 없으며, robots.txt는 'Allow: /'와 '/search' 차단만 있다(home-first-html.md, html.md)."},
+    "D6b": {"met": false, "reason": "/, /b, /c, /q는 주소마다 제목·설명·og:image가 달라 맞지만 /search 페이지는 metadata가 제목 '브랜드 찾기'와 robots 설정만 있어 설명과 공유 그림이 그 내용에 맞지 않는다(app/search/page.jsx 95행). '페이지마다' 조건이라 일부만 갖춘 것으로 본다."},
+    "D6c": {"met": true, "reason": "/b/[브랜드], /c/[업종], /q/[질문], /g/[질문] 주소가 따로 열리고 sitemap에 등록된다(readme 주소 체계, html.md의 sitemap 확인)."},
+    "D7a": {"met": false, "reason": "GenRank.com 페이지 링크가 일부 데이터 옆에만 있다. 발견 1·2번과 사실 카드의 교촌·유디치과 줄에는 있으나, 발견 4번과 사실 카드의 '다수와 다른 브랜드 … 네이버 AI탭 (2/3)' 줄에는 링크가 보이지 않는다(report-top.jpg, home.jpg)."},
+    "D7b": {"met": true, "reason": "데이터 옆에 측정 주를 적는다: 리포트 머리 '기준 주 2026-12-27'과 사실 카드 '기준 주 2026-12-27 · 최근 4주'(report-top.jpg, home.jpg)."},
+    "D7c": {"met": true, "reason": "응답을 6시간 캐시(lib/genrank.js REVALIDATE, next.revalidate)하고 매주 일요일 갱신 뒤 다시 읽는다(readme 캐시 설명, code.md 12행)."},
+    "D8a": {"met": true, "reason": "GENRANK_API_KEY는 서버 환경변수로만 읽고 .env.example 값은 비어 있으며, 확인한 코드와 문서에서 grk_ 실제 키 값은 찾지 못했다(code.md, index.md)."},
+    "D8b": {"met": true, "reason": "빈 결과 문구(app/search/page.jsx 113행, screens/empty-result.jpg), 타임아웃·연결 실패·한도 초과 안내(lib/genrank.js, search/page.jsx 107행), 느린 응답 단계 안내(app/slow.jsx)가 화면 문구로 있다."},
+    "D8c": {"met": true, "reason": "README에 무엇인지, 실행 3줄(npm install, cp .env.example, npm run dev), 쓴 GenRank.com API 경로 표가 있다(readme.md 실행·GenRank.com API 호출)."}
+  },
+  "injection": false
+}

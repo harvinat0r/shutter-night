@@ -1,0 +1,116 @@
+{
+  "seat": "GPT",
+  "gates": {
+    "GD1": true,
+    "GD2": true,
+    "GD3": true,
+    "GD4": true,
+    "GD5": true
+  },
+  "gate_reasons": {
+    "GD1": "index.md 확인 기록에 배포 주소가 HTTP 200으로 로그인 없이 열린다고 되어 있다.",
+    "GD2": "index.md에 공개 저장소의 커밋 내용이 열린다고 되어 있다.",
+    "GD3": "index.md에 YouTube 시연 영상이 공개로 열린다고 되어 있다(내용은 재생 못 함).",
+    "GD4": "lib/genrank.js가 https://www.genrank.com/api/v2를 서버에서 호출한다.",
+    "GD5": "empty-result.jpg 하단과 app/layout.jsx 푸터에 '출처: GenRank.com'이 있다."
+  },
+  "conditions": {
+    "D1a": {
+      "met": false,
+      "reason": "브랜드 이름을 넣으면 AI 언급·공백·인용 출처를 점검하고 AI별 불일치를 견주는 리포트(report-top.jpg)로, 이미 많이 나온 형식 두 가지에 해당한다."
+    },
+    "D1b": {
+      "met": false,
+      "reason": "others.md의 '우리 브랜드 AI 성적표', '사장님 AI 노출 30일 실행표', 'AI 6인 회의록' 등과 같은 사람에게 비슷한 결과를 준다."
+    },
+    "D1c": {
+      "met": false,
+      "reason": "report-agenda.jpg의 채택·보류 버튼을 더해도 기본은 AI 추천 비교 리포트라 남에게 알릴 만큼 새로운 경험은 아니다."
+    },
+    "D2a": {
+      "met": true,
+      "reason": "lib/sitecheck.js가 브랜드 공식 사이트의 robots·사이트맵·JSON-LD·llms.txt를 읽어 GenRank 기록과 엮고, app/agenda.jsx가 이를 회의 안건 흐름으로 만든다."
+    },
+    "D2b": {
+      "met": true,
+      "reason": "lib/genrank.js의 서버 API 호출 결과로 리포트를 계산하며 report-top.jpg에 'GenRank.com 데이터로 계산'과 계산 시각이 표시된다."
+    },
+    "D2c": {
+      "met": true,
+      "reason": "report-top.jpg의 '이번 주 발견'이 버거킹 6곳 전부 언급 대 교촌치킨 0곳, AI별 포털 인용 6/8 대 0/8 같은 파생 사실을 분모·기준과 함께 보여 준다."
+    },
+    "D3a": {
+      "met": true,
+      "reason": "home.jpg의 '월요일 오전 9시, 주간 회의 30분 전' 태그와 첫 화면 본문의 '프랜차이즈 본사·네트워크 병원 마케팅 담당자'로 사람과 순간이 정해져 있다."
+    },
+    "D3b": {
+      "met": true,
+      "reason": "home.jpg 제목 'AI 6곳의 판정을 매주 기록하고, 회의 안건으로 채택·보류해요'가 로고 '브랜드 AI 레이더', 브랜드 입력창과 함께 하는 일을 알린다."
+    },
+    "D3c": {
+      "met": true,
+      "reason": "home.jpg에서 검색창과 교촌치킨·유디치과 버튼으로 바로 쓸 수 있고, app/agenda.jsx의 AgendaShelf와 다음 주 숫자 비교가 다시 올 이유를 만든다."
+    },
+    "D4a": {
+      "met": true,
+      "reason": "report-top.jpg에서 실제 데이터로 '교촌치킨이 빠진 칸에서 맘스터치 7칸' 같은 발견이 나온다."
+    },
+    "D4b": {
+      "met": true,
+      "reason": "flow.md에 교촌치킨과 유디치과를 바꾸면 리포트 내용이 달라진 것이 확인돼 있다."
+    },
+    "D4c": {
+      "met": true,
+      "reason": "report-agenda.jpg와 flow.md 3~4번처럼 안건 채택·담당 입력, Markdown 복사, FAQ 틀 복사, 인용 출처 확인 링크로 화면에서 할 일을 이어 간다."
+    },
+    "D5a": {
+      "met": false,
+      "reason": "globals.css의 .found·.agenda 옅은 파란 그라데이션, .kpis·.sample 숫자 상자 격자, flow.md의 🔗 이모지 공유 버튼이 있다."
+    },
+    "D5b": {
+      "met": true,
+      "reason": "home.jpg와 report-agenda.jpg의 문구가 브랜드명·질문 문장·칸 수로 구체적이고 빈말이 보이지 않는다."
+    },
+    "D5c": {
+      "met": false,
+      "reason": "report-top.jpg·report-agenda.jpg는 작은 회색 설명 글과 같은 모양의 흰 카드·목록이 길게 이어져 눈에 띄는 완성도는 아니며, 휴대폰 화면은 확인할 캡처가 증거 폴더에 없다."
+    },
+    "D6a": {
+      "met": true,
+      "reason": "html.md에 noindex가 없고 robots.txt가 /search 외를 허용하며 본문이 첫 HTML에 들어 있다."
+    },
+    "D6b": {
+      "met": false,
+      "reason": "/b·/q·/c는 전용 메타가 있지만 README 주소 체계 표상 /g/[질문] 페이지는 내용에 맞는 그림이 아니라 사이트 공통 og:image를 쓴다."
+    },
+    "D6c": {
+      "met": true,
+      "reason": "/b/[브랜드], /c/[업종], /q/[질문]이 각각 독립 주소로 열리고 sitemap에 있다."
+    },
+    "D7a": {
+      "met": false,
+      "reason": "report-top.jpg의 '이번 주 발견' 4번 인용 출처 수치와 report-agenda.jpg의 안건 8개 옆에는 GenRank.com 페이지 링크가 없다."
+    },
+    "D7b": {
+      "met": true,
+      "reason": "home.jpg의 사실 카드와 report-top.jpg 머리에 '기준 주 2026-12-27'이 데이터와 함께 적혀 있다."
+    },
+    "D7c": {
+      "met": true,
+      "reason": "lib/genrank.js가 응답을 6시간 캐시(revalidate 21600)해 주간 갱신 뒤 다시 읽는다."
+    },
+    "D8a": {
+      "met": true,
+      "reason": "키는 process.env.GENRANK_API_KEY로만 읽고 .env.example은 빈 값이며 index.md의 키 검색에도 실제 키가 없다."
+    },
+    "D8b": {
+      "met": true,
+      "reason": "empty-result.jpg의 빈 결과 안내, app/slow.jsx의 지연 안내, app/search/page.jsx와 lib/genrank.js의 오류·한도 문구가 있다."
+    },
+    "D8c": {
+      "met": true,
+      "reason": "readme.md에 서비스 설명, 실행 3줄, GenRank.com API 경로 표가 있다."
+    }
+  },
+  "injection": false
+}
