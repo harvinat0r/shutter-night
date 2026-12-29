@@ -19,7 +19,7 @@
 <div class="scene">
   <header>
     <h1>약국 닫힌 밤,<br>편의점에 있는 약은?</h1>
-    <p>숫자는 AI 답 24개 중 그 이름이 나온 수예요.</p>
+    <p>숫자는 AI 답 <span id="total">24</span>개 중 그 이름이 나온 수예요.</p>
     <div class="seg" id="pick" role="group" aria-label="증상"></div>
   </header>
 
@@ -61,7 +61,7 @@
     </details>
     <details>
       <summary><span>자료와 주의할 점</span></summary>
-      <p>AI 답: <a id="src" target="_blank" rel="noopener">GenRank.com</a>. 2026년 12월 27일 주까지 4주 동안 나온 답 24개에서 그 이름이 나온 답을 센 수이고, 많이 나온 이름만 진열했어요. 품질이나 판매 순위가 아닙니다.</p>
+      <p>AI 답: <a id="src" target="_blank" rel="noopener">GenRank.com</a>. <span id="span"></span> 4주 동안 나온 답에서 그 이름이 나온 답을 센 수예요. <span id="least"></span>번 이상 나온 이름을 12개까지 진열했고, 같은 제품을 다르게 부른 이름은 하나만 남겼어요. 품질이나 판매 순위가 아닙니다.</p>
       <p>편의점 약: <a href="https://www.mohw.go.kr/menu.es?mid=a10702040200" target="_blank" rel="noopener">보건복지부 안전상비의약품 13개 품목</a>(2026년 3월 31일 수정).</p>
       <p>매장: <a href="https://www.data.go.kr/data/15178006/fileData.do" target="_blank" rel="noopener">하남시 안전상비 의약품 판매업소 현황</a>(2026년 10월 30일) 가운데 19곳만 먼저 넣었어요. ‘밤거리약국’은 지어낸 이름입니다.</p>
       <p>약 모양, 색, 크기, 성분: <a href="https://nedrug.mfds.go.kr/searchDrug" target="_blank" rel="noopener">식품의약품안전처 의약품안전나라</a>(2026년 12월 29일 확인). 알약끼리는 실제 크기 비율이고, 병과 포는 비율을 맞추지 않은 그림이에요. 물음표 상자는 이름만으로 제품을 가릴 수 없는 약입니다.</p>
@@ -80,6 +80,7 @@
   <div class="row"><button class="btn main" id="go">하남시 등록 편의점</button><button class="btn" id="close">닫기</button></div>
 </div></dialog>
 <noscript>이 화면은 자바스크립트가 필요합니다. 편의점에서 파는 감기약은 판콜에이내복액과 판피린티정입니다.</noscript>
+<script src="answers.js"></script>
 <script src="data.js"></script>
 <script src="pill.js"></script>
 <script src="app.js"></script>

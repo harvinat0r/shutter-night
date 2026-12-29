@@ -2,7 +2,18 @@
   const $ = id => document.getElementById(id);
   const GRIP = 50;
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-  let symptom = DRUGS[store.get('symptom')] ? store.get('symptom') : '감기';
+  // 이름이 달라도 같은 제품이면 답이 많은 이름 하나만, 최대 12개를 진열한다
+  const SHELF = Object.fromEntries(Object.entries(ANSWERS.symptoms).map(([k, { items }]) => {
+    const seen = new Set();
+    return [k, items.map(([name, count]) => [name, count, ...(NAMES[name] || [])]).filter(([, , look]) => {
+      if (look && seen.has(look)) return false;
+      return seen.add(look);
+    }).slice(0, 12)];
+  }));
+  const day = s => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
+  // 받침에 맞춰 은/는을 붙인다
+  const topic = w => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c < 0 || c > 11171 ? '은(는)' : c % 28 ? '은' : '는'); };
+  let symptom = SHELF[store.get('symptom')] ? store.get('symptom') : '감기';
   let town = STORES[store.get('dong')] ? store.get('dong') : '신장동';
   let pos = 0, drag = null, cells = [], shown = null;
 
@@ -21,16 +32,17 @@
 
   function load() {
     press($('pick'), symptom);
-    const { slug, items, note } = DRUGS[symptom], sold = items.filter(m => m[3]).length;
+    const { slug, answers } = ANSWERS.symptoms[symptom], items = SHELF[symptom], sold = items.filter(m => m[3]).length;
+    $('total').textContent = answers;
     $('src').href = 'https://www.genrank.com/ko-kr/q/' + slug;
     $('shelf').replaceChildren(...items.map(([name, count, look]) => {
       const c = el('div', null, 'item'), t = el('div', null, 'tag');
-      t.append(el('b', name), el('i', count)); c.append(drug(look, 2.9), t); return c;
+      t.append(el('b', name, name.length > 8 ? 'long' : ''), el('i', count)); c.append(drug(look, 2.9), t); return c;
     }));
     cells = [...$('shelf').children];
     $('paperT').textContent = `AI가 부른 약 ${items.length}개 중`;
     $('paperN').textContent = sold + '개';
-    $('paperP').textContent = note;
+    $('paperP').textContent = `가장 많이 부른 ${topic(items[0][0])} ${items[0][3] ? '있어요' : '없어요'}`;
     $('leftN').textContent = items.length - sold + '개';
     $('left').replaceChildren(...items.filter(m => !m[3]).map(m => {
       const l = el('li'); l.append(el('b', m[0]), el('span', m[4] || (m[2] ? '편의점 목록에 없음' : '이름만으로는 모름'))); return l;
@@ -44,7 +56,7 @@
     const h = $('front').clientHeight, edge = GRIP + pos * (h - GRIP), s = $('shutter');
     s.classList.toggle('ease', !!ease);
     s.style.transform = `translateY(${edge - h}px)`;
-    const items = DRUGS[symptom].items, top = $('shelf').offsetTop;
+    const items = SHELF[symptom], top = $('shelf').offsetTop;
     const fell = items.filter((m, i) => {
       const hit = !!m[3] && edge > top + cells[i].offsetTop + 20;
       cells[i].classList.toggle('gone', hit);
@@ -96,7 +108,7 @@
     }));
   }
 
-  chips($('pick'), Object.keys(DRUGS), k => { symptom = k; store.set('symptom', k); load(); });
+  chips($('pick'), Object.keys(SHELF), k => { symptom = k; store.set('symptom', k); load(); });
   chips($('dong'), Object.keys(STORES), k => { town = k; store.set('dong', k); stores(); });
 
   // 끌기는 손잡이에서만 받는다. 셔터 면에서는 화면이 그대로 스크롤된다
@@ -129,5 +141,7 @@
 
   const h = new Date().getHours();
   $('now').textContent = h >= 9 && h < 19 ? '지금은 낮이라 문 연 약국이 있을 수 있어요. 먼저 찾아보세요.' : '늦은 시간에도 여는 약국이 있어요. 가기 전에 전화해 보세요.';
+  $('span').textContent = `${day(ANSWERS.from)} 주부터 ${day(ANSWERS.to)} 주까지`;
+  $('least').textContent = ANSWERS.min;
   load(); stores(); s.classList.add('nudge');
 }

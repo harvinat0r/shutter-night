@@ -16,7 +16,7 @@
 
 | 자료 | 쓴 곳 | 기준일 |
 |---|---|---|
-| [GenRank.com](https://www.genrank.com/ko-kr) 질문 화면 | 진열한 약 이름과 AI 답 수 | 2026-12-27 주 |
+| [GenRank.com](https://www.genrank.com/ko-kr) API `/questions/results` | 진열한 약 이름과 AI 답 수 | 2026-12-27 주 |
 | [보건복지부 안전상비의약품](https://www.mohw.go.kr/menu.es?mid=a10702040200) | 편의점에서 파는 13개 품목과 포장 | 2026-03-31 |
 | [식품의약품안전처 의약품안전나라](https://nedrug.mfds.go.kr/searchDrug) | 약의 모양, 색, 크기, 성분 | 2026-12-29 |
 | [하남시 안전상비 의약품 판매업소 현황](https://www.data.go.kr/data/15178006/fileData.do) | 편의점 19곳 | 2026-10-30 |
@@ -26,7 +26,7 @@ AI 답 수는 품질이나 판매 순위가 아닙니다. 어떤 약을 먹을�
 ## 아직 없는 것
 
 - 약 모양 자동 갱신. [의약품 낱알식별 API](https://www.data.go.kr/data/15057639/openapi.do)를 붙일 계획입니다. 사진은 쓰지 않고 `site/pill.js`가 모양과 크기로 그립니다.
-- GenRank.com API 연결. 지금 값은 질문 화면에서 읽어 `site/data.js`에 옮겨 적었습니다.
+- GenRank.com 값 자동 갱신. 지금은 새 주간 결과가 나오면 `tools/fetch_genrank.py`를 직접 실행합니다.
 - 내 위치에서 가까운 편의점. [전국 판매업소 API](https://www.data.go.kr/data/15154791/openapi.do)를 붙일 계획입니다.
 - 앱 안에서 보는 문 연 약국. 지금은 응급의료포털로 연결합니다.
 
@@ -36,6 +36,12 @@ AI 답 수는 품질이나 판매 순위가 아닙니다. 어떤 약을 먹을�
 python3 -m http.server 8792 --directory site
 ```
 
+AI 답 수를 새로 받을 때는 `.env`에 `GENRANK_API_KEY`를 넣고 실행합니다. 결과는 `site/answers.js`에 저장되고, 키는 브라우저로 나가지 않습니다.
+
+```bash
+python3 tools/fetch_genrank.py
+```
+
 `main`에 올리면 GitHub Actions가 `site/`를 GitHub Pages에 배포합니다.
 
 ## 만든 과정
@@ -43,7 +49,7 @@ python3 -m http.server 8792 --directory site
 `contest/genrank-2027/`에 아이디어 후보, 데이터 메모, 모의 심사 기록이 있습니다. 점수는 Claude 모델로 해 본 **모의 점수**이며 실제 공모전 심사 결과가 아닙니다. `/genrank-judge`와 `tools/score_genrank.py`로 다시 심사합니다.
 
 ```bash
-python3 -m unittest tests/test_score_genrank.py
+python3 -m unittest discover tests
 ```
 
 ## 에이전트
