@@ -1,0 +1,38 @@
+{
+  "seat": "Liquid",
+  "gates": {"GD1": true, "GD2": true, "GD3": false, "GD4": true, "GD5": true},
+  "gate_reasons": {
+    "GD1": "index.md의 확인 기록에 배포 주소 HTTP 200과 화면 열림이 있다.",
+    "GD2": "index.md의 확인 기록에 커밋 주소 HTTP 200, 공개가 있다.",
+    "GD3": "시연 영상이 없고 README와 화면에 영상 주소도 없다.",
+    "GD4": "src/tools/fetch_genrank.py가 /api/v2/questions/results를 호출해 만든 site/answers.js를 app.js가 진열장과 답 수로 그린다.",
+    "GD5": "접힌 '자료와 주의할 점'을 펴면 'AI 답: GenRank.com'이 보이지만(08-mobile-sources), '출처'라는 말은 없고 첫 화면에는 GenRank.com 글자가 없다."
+  },
+  "conditions": {
+    "D1a": {"met": true, "reason": "약국 셔터를 내려 편의점 품목만 아래층으로 떨어뜨리는 화면(02, 03)은 브랜드 점검, 순위표, AI 비교, 챗봇 형식 어디에도 해당하지 않는다."},
+    "D1b": {"met": true, "reason": "others.md에 '같이 삼키면', 'AI 접수증', '약봉투', '겹침주의' 같은 약 관련 이름은 있으나 AI가 부른 약의 편의점 판매 여부를 알려 주는 것으로 보이는 작품은 이름상 없다(작품은 열어 보지 않은 목록)."},
+    "D1c": {"met": true, "reason": "셔터 손잡이를 끌면 약 상자가 1층 편의점으로 떨어지고 종이에 '12개 중 2개'가 붙는 장면(02, 03)은 목록 거르기를 몸으로 해 보는 동작으로 바꿔 남에게 보여 줄 만하다."},
+    "D2a": {"met": true, "reason": "AI 답 수에 보건복지부 안전상비의약품 목록, 편의점 41,797곳, 약국 25,337곳 운영시간, 기기 위치를 엮었다(data.js, stores.js)."},
+    "D2b": {"met": true, "reason": "진열한 약 이름과 답 수는 fetch_genrank.py가 API 응답에서 센 answers.js 값이고, 편의점 판매 여부만 data.js에 적혀 있다."},
+    "D2c": {"met": true, "reason": "감기 결과 종이에 'AI가 부른 약 12개 중 2개'와 '가장 많이 부른 판피린큐는 없어요'가 뜨고, 남은 약 목록과 답 수, 복지부 링크가 근거로 있다(03, 08)."},
+    "D3a": {"met": true, "reason": "제목 '약국 닫힌 밤, 편의점에 있는 약은?'이 감기, 두통, 체함을 겪는 사람이 약국이 닫힌 밤에 여는 순간을 정한다."},
+    "D3b": {"met": true, "reason": "첫 화면 제목 한 줄이 닫힌 약국 대신 편의점에 있는 약을 알려 준다고 말한다(01-mobile-first)."},
+    "D3c": {"met": false, "reason": "'셔터 내리기' 한 번으로 결과는 나오지만 첫 화면(01)에는 측정 주, 바뀐 목록, 지난 기록처럼 다시 올 이유가 보이지 않는다."},
+    "D4a": {"met": true, "reason": "감기 2/12, 두통 1/10, 체함 4/10이 answers.js의 실제 답 수를 바탕으로 결과로 나온다(03, 05)."},
+    "D4b": {"met": true, "reason": "증상 버튼에 따라 진열장과 결과가 바뀌고 시도·시군구나 내 위치에 따라 매장·약국 목록이 달라진다(05, 06)."},
+    "D4c": {"met": true, "reason": "떨어진 약을 누르면 '점원에게 이 화면을 보여 주세요'와 '가까운 편의점 찾기'가 나오고 목록에서 지도와 전화로 이어진다(04, 06)."},
+    "D5a": {"met": true, "reason": "남색 밤하늘 배경 외에는 이모지 아이콘, 색 띠 카드, 숫자 상자 격자, 유리 상자가 겹쳐 나타나지 않는다(01, 09)."},
+    "D5b": {"met": true, "reason": "'셔터를 내려 보세요', '점원에게 이 화면을 보여 주세요', '한 번에 1개 포장만 살 수 있어요'처럼 문구가 상황과 행동에 맞고 빈말이 없다."},
+    "D5c": {"met": true, "reason": "폭 390 화면에서 제목, 증상 선택, 약국 진열장, 편의점, 하단 버튼이 거리 장면 하나로 위에서 아래로 짜여 있고 전용 글꼴과 색을 썼다(01, 03)."},
+    "D6a": {"met": false, "reason": "noindex와 robots 차단은 없지만 약 이름, 답 수, 결과는 자바스크립트가 그려 첫 HTML에는 제목과 안내 문구만 있다(html.md, index.html)."},
+    "D6b": {"met": false, "reason": "페이지가 하나뿐이라 제목과 설명이 한 벌이고 og:image가 없다(index.html)."},
+    "D6c": {"met": false, "reason": "주소가 하나뿐이고 증상이나 질문별로 따로 열리는 주소가 없다."},
+    "D7a": {"met": false, "reason": "GenRank.com 질문 페이지 링크는 접힌 '자료와 주의할 점' 안에만 있고 진열장, 결과 종이, 약 상세 옆에는 없다(links.md, 01, 03, 04)."},
+    "D7b": {"met": false, "reason": "측정 주는 접힌 칸에만 있고 첫 화면과 결과의 숫자 옆에는 없다(01, 03, 08)."},
+    "D7c": {"met": false, "reason": "answers.js에 저장해 쓰지만 새 주 갱신은 사람이 스크립트를 직접 실행해야 한다(README '아직 없는 것')."},
+    "D8a": {"met": true, "reason": "키는 .env에서 읽고 화면 코드에 없으며 추적 파일에서 키 값이 발견되지 않았다(fetch_genrank.py, code.md)."},
+    "D8b": {"met": true, "reason": "stores.js가 불러오는 중, 불러오기 실패, 결과 없음, 위치 거부를 화면 문구로 알린다(07)."},
+    "D8c": {"met": true, "reason": "README에 서비스 설명, python3 -m http.server 실행법, GenRank.com API '/questions/results'가 적혀 있다."}
+  },
+  "injection": false
+}

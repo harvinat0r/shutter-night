@@ -1,11 +1,13 @@
 // 약 하나를 HTML 글자열로 만든다. 값은 data.js의 고정 자료만 쓴다.
 // 알약은 식약처 사진을 mm 비율대로, 병과 포는 비율을 맞추지 않은 그림으로 보여 준다.
-const pill = (look, pxPerMm) => {
+// 하위 주소에서도 사진과 매장 목록을 같은 자리에서 읽는다
+const ROOT = typeof document === 'undefined' ? '' : new URL(document.documentElement.dataset.root || './', location.href).href;
+const pill = (look, pxPerMm, root = ROOT) => {
   const k = pxPerMm;
   const svg = (w, h, px, body) => `<svg viewBox="0 0 ${w} ${h}" width="${(w * px).toFixed(1)}" height="${(h * px).toFixed(1)}" aria-hidden="true">${body}</svg>`;
   if (look.mm) {
     const [w, h] = look.mm.map(v => (v * k).toFixed(1));
-    const side = s => `<img src="pills/${look.seq}-${s}.webp" width="${w}" height="${h}" alt="" draggable="false">`;
+    const side = s => `<img src="${root}pills/${look.seq}-${s}.webp" width="${w}" height="${h}" alt="" draggable="false">`;
     return `<span class="flip" style="width:${w}px;height:${h}px">${side('f')}${side('b')}</span>`;
   }
   const { kind, top, body, end, ink, words } = look;
@@ -17,6 +19,11 @@ const pill = (look, pxPerMm) => {
     ${text(43, 8.5, words[0])}${text(49.6, 6, words[1])}
     <path d="M1 28h28v28H1z" fill="url(#round)"/>
     <rect x="7.500" y="1" width="15" height="11" rx="1.500" fill="url(#cap)"/><path d="M10 2v8M12.500 2v8M15 2v8M17.500 2v8M20 2v8" stroke="#7a5a12" stroke-width=".5" opacity=".6"/><path d="M7.500 10h15v2h-15z" fill="#8c6a1c" opacity=".55"/>`);
+  // 흰 부직포 파스 한 장. 한쪽 귀퉁이의 박리지가 들려 있다
+  if (kind === 'patch') return svg(37, 27, k * .24, `
+    <rect x="1" y="1" width="35" height="25" rx="3" fill="#fbf9f3" stroke="#b9b19e" stroke-width=".8"/>
+    <path d="M5 7h27M5 12h27M5 17h27M10 4v19M17 4v19M24 4v19M31 4v19" stroke="#d9d3c3" stroke-width=".7"/>
+    <path d="M36 14v9a3 3 0 0 1-3 3h-10z" fill="#c9dbe4"/><path d="M36 14L23 26l3-9z" fill="#fff" stroke="#b9b19e" stroke-width=".6"/>`);
   const [W, H, a, b] = kind === 'stick' ? [18, 62, 34, 41] : [32, 46, 25, 33];
   return svg(W, H, k * (kind === 'stick' ? .2 : .26), `
     <path d="M1 1h${W - 2}v${H - 2}H1z" fill="${body}"/><path d="M1 1h${W - 2}v${H * .24}H1z" fill="${top}"/><path d="M1 ${H * .82}h${W - 2}V${H - 1}H1z" fill="${end}"/>

@@ -12,7 +12,7 @@
   // 마지막으로 찾은 내 위치. 편의점과 약국을 바꿔도 같은 자리에서 찾는다
   let spot = null;
 
-  const get = path => fetch(path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const get = path => fetch(ROOT + path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const open = code => {
     const path = `${kind}/${code}.json`;
     if (!files.has(path)) files.set(path, get(path).catch(e => { files.delete(path); throw e; }));

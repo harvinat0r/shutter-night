@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-root="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>셔터 내린 밤 | 편의점에서 살 수 있는 약</title>
-<meta name="description" content="약국이 닫힌 밤, AI가 추천한 감기약·두통약·소화제 가운데 편의점에서 살 수 있는 것을 셔터를 내려 확인하세요.">
-<meta property="og:title" content="셔터 내린 밤">
-<meta property="og:description" content="AI 답에 가장 많이 나온 감기약, 편의점에서는 안 팔아요. 셔터를 내려 확인하세요.">
+<title>셔터 내린 밤 | 약국 닫힌 밤, 편의점에서 살 수 있는 약</title>
+<meta name="description" content="AI가 추천한 감기약, 두통약, 소화제, 파스, 비염약 가운데 편의점에서 살 수 있는 것을 셔터를 내려 확인하고, 가까운 편의점과 지금 문 연 약국을 찾으세요.">
+<link rel="canonical" href="https://harvinat0r.github.io/shutter-night/">
+<meta property="og:title" content="셔터 내린 밤 | 약국 닫힌 밤, 편의점에서 살 수 있는 약">
+<meta property="og:url" content="https://harvinat0r.github.io/shutter-night/">
+<meta property="og:image" content="https://harvinat0r.github.io/shutter-night/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="AI가 추천한 감기약, 두통약, 소화제, 파스, 비염약 가운데 편의점에서 살 수 있는 것을 셔터를 내려 확인하고, 가까운 편의점과 지금 문 연 약국을 찾으세요.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#10243a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23df3b2f'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <svg class="sr" aria-hidden="true"><defs>
@@ -23,17 +29,112 @@
 <main>
 <div class="scene">
   <header>
-    <h1>약국 닫힌 밤, <br>편의점에 있는 약은?</h1>
-    <p>AI가 답한 약이에요. 숫자는 답 <span id="total">24</span>개 중 나온 수예요.</p>
-    <div class="seg" id="pick" role="group" aria-label="증상"></div>
+    <h1>약국 닫힌 밤, <br>편의점에 있는 <span id="what">감기약은</span>?</h1>
+    <p>숫자는 AI 답 <span id="total">24</span>개 중 나온 수예요.</p>
+    <p class="from"><a id="srcTop" href="https://www.genrank.com/ko-kr/q/health-otc-best-cold-medicine-2" target="_blank" rel="noopener">출처: GenRank.com 감기약 질문, 12월 27일 주까지 4주</a><span id="change"></span></p>
+    <nav class="seg" id="pick" aria-label="증상"><a href="./cold/" data-v="감기" aria-current="page">감기</a><a href="./headache/" data-v="두통">두통</a><a href="./digestion/" data-v="체함">체함</a><a href="./muscle-pain/" data-v="근육통">근육통</a><a href="./rhinitis/" data-v="비염">비염</a></nav>
   </header>
 
   <div class="bld" id="bld">
     <div class="sign ph"><i></i><b>밤거리약국</b><span id="hour"></span></div>
     <div class="front" id="front">
-      <div class="shelf" id="shelf" role="list" aria-label="AI가 답한 약"></div>
+      <div class="shelf" id="shelf" role="list" aria-label="AI가 답한 약"><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#1f4fa3"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity="0.3"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#1f4fa3"/><path d="M59 31l6-6V35l-6 6z" fill="#e8b923"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#1f4fa3"/><path d="M1 31h58v10H1z" fill="#e8b923"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">판피린</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#1b1b1b">큐</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><svg viewBox="0 0 30 62" width="17.4" height="36.0" aria-hidden="true">
+    <path d="M9 12h12v4c0 4 8 5 8 12v29a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V28c0-7 8-8 8-12z" fill="url(#glass)"/>
+    <path d="M10 16c0 4-7 6-7 12" fill="none" stroke="#fff" stroke-width="1.200" opacity=".45" stroke-linecap="round"/>
+    <path d="M1 28h28v28H1z" fill="#1f4fa3"/><path d="M1 28h28v7H1z" fill="#e8b923"/><path d="M1 51h28v5H1z" fill="#e8b923"/>
+    <text x="50%" y="43" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff" textLength="23" lengthAdjust="spacingAndGlyphs">판피린</text><text x="50%" y="49.6" font-size="6" font-weight="700" text-anchor="middle" fill="#fff" textLength="5.5200000000000005" lengthAdjust="spacingAndGlyphs">큐</text>
+    <path d="M1 28h28v28H1z" fill="url(#round)"/>
+    <rect x="7.500" y="1" width="15" height="11" rx="1.500" fill="url(#cap)"/><path d="M10 2v8M12.500 2v8M15 2v8M17.500 2v8M20 2v8" stroke="#7a5a12" stroke-width=".5" opacity=".6"/><path d="M7.500 10h15v2h-15z" fill="#8c6a1c" opacity=".55"/></svg></div><div class="tag"><b>판피린큐</b><span class="sr">, AI 답 </span><i>17</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#fbd21c"/><path d="M1 7l6-6h58l-6 6z" fill="#000" opacity="0.09"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#fbd21c"/><path d="M59 33.5l6-6V35l-6 6z" fill="#d8232a"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#fbd21c"/><path d="M1 33.500h58V41H1zM1 30h58v1.800H1z" fill="#d8232a"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#1d1d1b">판콜</text>
+    
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg></div><div class="tag"><b>판콜</b><span class="sr">, AI 답 </span><i>11</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#1c4da0"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity="0.3"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#1c4da0"/><path d="M59 31l6-6V35l-6 6z" fill="#f3c318"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#1c4da0"/><path d="M1 31h58v10H1z" fill="#f3c318"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">판피린</text>
+    
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg></div><div class="tag"><b>판피린</b><span class="sr">, AI 답 </span><i>11</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#f6c515"/><path d="M1 7l6-6h58l-6 6z" fill="#000" opacity="0.09"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#f6c515"/><path d="M59 31.5l6-6V35l-6 6z" fill="#d6342b"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#f6c515"/><path d="M1 30.500q29-5 58 1V41H1z" fill="#d6342b"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#1d2d6b">모드콜</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#fff">S</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><span class="flip" style="width:29.3px;height:18.0px"><img src="./pills/201204330-f.webp" width="29.3" height="18.0" alt="" draggable="false"><img src="./pills/201204330-b.webp" width="29.3" height="18.0" alt="" draggable="false"></span></div><div class="tag"><b>모드콜S</b><span class="sr">, AI 답 </span><i>10</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#ffffff"/><path d="M1 7l6-6h58l-6 6z" fill="#000" opacity="0.09"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#ffffff"/><path d="M59 33.5l6-6V35l-6 6z" fill="#d8232a"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#ffffff"/><path d="M1 33.500h58V41H1zM1 30h58v1.800H1z" fill="#d8232a"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#1d1d1b">판콜</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#fff">에스</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><svg viewBox="0 0 30 62" width="17.4" height="36.0" aria-hidden="true">
+    <path d="M9 12h12v4c0 4 8 5 8 12v29a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V28c0-7 8-8 8-12z" fill="url(#glass)"/>
+    <path d="M10 16c0 4-7 6-7 12" fill="none" stroke="#fff" stroke-width="1.200" opacity=".45" stroke-linecap="round"/>
+    <path d="M1 28h28v28H1z" fill="#fff"/><path d="M1 28h28v7H1z" fill="#d8232a"/><path d="M1 51h28v5H1z" fill="#d8232a"/>
+    <text x="50%" y="43" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d1d1b" textLength="15.64" lengthAdjust="spacingAndGlyphs">판콜</text><text x="50%" y="49.6" font-size="6" font-weight="700" text-anchor="middle" fill="#1d1d1b" textLength="11.040000000000001" lengthAdjust="spacingAndGlyphs">에스</text>
+    <path d="M1 28h28v28H1z" fill="url(#round)"/>
+    <rect x="7.500" y="1" width="15" height="11" rx="1.500" fill="url(#cap)"/><path d="M10 2v8M12.500 2v8M15 2v8M17.500 2v8M20 2v8" stroke="#7a5a12" stroke-width=".5" opacity=".6"/><path d="M7.500 10h15v2h-15z" fill="#8c6a1c" opacity=".55"/></svg></div><div class="tag"><b>판콜S</b><span class="sr">, AI 답 </span><i>10</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#d3202b"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity="0.3"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#d3202b"/><path d="M59 31l6-6V35l-6 6z" fill="#ffffff"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#d3202b"/><path d="M1 31h58v10H1z" fill="#ffffff"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">콜대원</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#1b1b1b">콜드큐</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><svg viewBox="0 0 18 62" width="10.4" height="36.0" aria-hidden="true">
+    <path d="M1 1h16v60H1z" fill="#d3202b"/><path d="M1 1h16v14.879999999999999H1z" fill="#fff"/><path d="M1 50.839999999999996h16V61H1z" fill="#a5141d"/>
+    <text x="50%" y="34" font-size="5.5" font-weight="700" text-anchor="middle" fill="#fff" textLength="13" lengthAdjust="spacingAndGlyphs">콜대원</text><text x="50%" y="41" font-size="5" font-weight="700" text-anchor="middle" fill="#fff" textLength="9.200000000000001" lengthAdjust="spacingAndGlyphs">콜드</text>
+    <path d="M1 1h16v60H1z" fill="url(#round)"/>
+    <path d="M1 1h16v3H1zM1 58h16v3H1z" fill="#000" opacity=".13"/><path d="M2 2.500h14M2 59.5h14" stroke="#fff" stroke-width=".7" stroke-dasharray="1 .7" opacity=".7"/></svg></div><div class="tag"><b>콜대원 콜드큐</b><span class="sr">, AI 답 </span><i>8</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#1c4da0"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity="0.3"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#1c4da0"/><path d="M59 31l6-6V35l-6 6z" fill="#f3c318"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#1c4da0"/><path d="M1 31h58v10H1z" fill="#f3c318"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">판피린</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#1b1b1b">티</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><span class="flip" style="width:27.5px;height:12.6px"><img src="./pills/199400202-f.webp" width="27.5" height="12.6" alt="" draggable="false"><img src="./pills/199400202-b.webp" width="27.5" height="12.6" alt="" draggable="false"></span></div><div class="tag"><b>판피린티정</b><span class="sr">, AI 답 </span><i>8</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#ffffff"/><path d="M1 7l6-6h58l-6 6z" fill="#000" opacity="0.09"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#ffffff"/><path d="M59 31l6-6V35l-6 6z" fill="#d3202b"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#ffffff"/><path d="M1 31h58v10H1z" fill="#d3202b"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#1d1d1b">콜대원</text>
+    
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg></div><div class="tag"><b>콜대원</b><span class="sr">, AI 답 </span><i>7</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#c4161f"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity="0.3"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#c4161f"/><path d="M59 33.5l6-6V35l-6 6z" fill="#1f8fd0"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#c4161f"/><path d="M1 33.500h58V41H1zM1 30h58v1.800H1z" fill="#1f8fd0"/>
+    <text x="30" y="21.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">타이레놀</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#fff">콜드</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><span class="flip" style="width:30.2px;height:12.2px"><img src="./pills/202106954-f.webp" width="30.2" height="12.2" alt="" draggable="false"><img src="./pills/202106954-b.webp" width="30.2" height="12.2" alt="" draggable="false"></span></div><div class="tag"><b class="long">타이레놀 콜드-에스</b><span class="sr">, AI 답 </span><i>7</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#1b3d92"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity="0.3"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#1b3d92"/><path d="M59 27l6-6V35l-6 6z" fill="#f4d021"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#1b3d92"/><path d="M1 34L59 27V41H1z" fill="#f4d021"/>
+    <text x="30" y="21.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">테라플루</text>
+    
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg></div><div class="tag"><b>테라플루</b><span class="sr">, AI 답 </span><i>6</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#fbd21c"/><path d="M1 7l6-6h58l-6 6z" fill="#000" opacity="0.09"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#fbd21c"/><path d="M59 33.5l6-6V35l-6 6z" fill="#1d1d1b"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#fbd21c"/><path d="M1 33.500h58V41H1zM1 30h58v1.800H1z" fill="#1d1d1b"/>
+    <text x="30" y="22.2" font-size="16" font-weight="800" text-anchor="middle" fill="#1d1d1b">판콜</text>
+    <text x="4" y="39.500" font-size="6.500" font-weight="800" fill="#fff">에이</text>
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg><svg viewBox="0 0 30 62" width="17.4" height="36.0" aria-hidden="true">
+    <path d="M9 12h12v4c0 4 8 5 8 12v29a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V28c0-7 8-8 8-12z" fill="url(#glass)"/>
+    <path d="M10 16c0 4-7 6-7 12" fill="none" stroke="#fff" stroke-width="1.200" opacity=".45" stroke-linecap="round"/>
+    <path d="M1 28h28v28H1z" fill="#fbd21c"/><path d="M1 28h28v7H1z" fill="#f7c600"/><path d="M1 51h28v5H1z" fill="#1d1d1b"/>
+    <text x="50%" y="43" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d1d1b" textLength="15.64" lengthAdjust="spacingAndGlyphs">판콜</text><text x="50%" y="49.6" font-size="6" font-weight="700" text-anchor="middle" fill="#1d1d1b" textLength="11.040000000000001" lengthAdjust="spacingAndGlyphs">에이</text>
+    <path d="M1 28h28v28H1z" fill="url(#round)"/>
+    <rect x="7.500" y="1" width="15" height="11" rx="1.500" fill="url(#cap)"/><path d="M10 2v8M12.500 2v8M15 2v8M17.500 2v8M20 2v8" stroke="#7a5a12" stroke-width=".5" opacity=".6"/><path d="M7.500 10h15v2h-15z" fill="#8c6a1c" opacity=".55"/></svg></div><div class="tag"><b>판콜에이</b><span class="sr">, AI 답 </span><i>6</i><span class="sr">개에 나옴</span></div></div><div class="item" role="listitem"><div class="drug"><svg class="crate" viewBox="0 0 66 42" width="54" height="34.4" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="#fff6df"/><path d="M1 7l6-6h58l-6 6z" fill="#000" opacity="0.09"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="#fff6df"/><path d="M59 31.5l6-6V35l-6 6z" fill="#d9291f"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="#fff6df"/><path d="M1 30.500q29-5 58 1V41H1z" fill="#d9291f"/>
+    <text x="30" y="21.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#c01d15">화이투벤</text>
+    
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg></div><div class="tag"><b>화이투벤</b><span class="sr">, AI 답 </span><i>5</i><span class="sr">개에 나옴</span></div></div></div>
       <div class="shutter" id="shutter" role="slider" tabindex="0" aria-label="약국 셔터" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="paper"><span id="paperT"></span><strong id="paperN"></strong><b>편의점에서 팔아요</b><span id="paperP"></span><span id="paperU"></span></div>
+        <div class="paper"><span id="paperT">AI가 답한 약 12개 중</span><strong id="paperN">2개</strong><b id="paperB">편의점에서 팔아요</b><span id="paperP">가장 많이 나온 판피린큐는 안 팔아요</span><span id="paperU">5개는 이름만으로 알 수 없어요</span></div>
         <div class="grip"><span id="grip"></span></div>
       </div>
     </div>
@@ -72,12 +173,12 @@
   </section>
   <section>
     <details>
-      <summary><span>셔터 뒤에 남은 약</span><b id="leftN"></b></summary>
-      <ul class="left" id="left"></ul>
+      <summary><span>셔터 뒤에 남은 약</span><b id="leftN">10개</b></summary>
+      <ul class="left" id="left"><li><b>판피린큐</b><span>편의점 목록에 없음</span></li><li><b>판콜</b><span>편의점 품목은 판콜에이</span></li><li><b>판피린</b><span>편의점 품목은 판피린티정</span></li><li><b>모드콜S</b><span>편의점 목록에 없음</span></li><li><b>판콜S</b><span>편의점 목록에 없음</span></li><li><b>콜대원 콜드큐</b><span>편의점 목록에 없음</span></li><li><b>콜대원</b><span>이름만으로는 모름</span></li><li><b>타이레놀 콜드-에스</b><span>편의점 목록에 없음</span></li><li><b>테라플루</b><span>이름만으로는 모름</span></li><li><b>화이투벤</b><span>이름만으로는 모름</span></li></ul>
     </details>
     <details>
       <summary><span>자료와 주의할 점</span></summary>
-      <p>AI 답: <a id="src" target="_blank" rel="noopener">GenRank.com</a>. <span id="span"></span> 4주 동안 나온 답에서 그 이름이 나온 답을 센 수예요. <span id="least"></span>번 이상 나온 이름을 12개까지 진열했고, 같은 제품을 다르게 부른 이름은 하나만 남겼어요. 품질이나 판매 순위가 아닙니다.</p>
+      <p>AI 답: <a id="src" href="https://www.genrank.com/ko-kr/q/health-otc-best-cold-medicine-2" target="_blank" rel="noopener">GenRank.com</a>. <span id="span"></span> 4주 동안 나온 답에서 그 이름이 나온 답을 센 수예요. <span id="least"></span>번 이상 나온 이름을 12개까지 진열했고, 같은 제품을 다르게 부른 이름은 하나만 남겼어요. 품질이나 판매 순위가 아닙니다.</p>
       <p>편의점 약: <a href="https://www.mohw.go.kr/menu.es?mid=a10702040200" target="_blank" rel="noopener">보건복지부 안전상비의약품 13개 품목</a>(2026년 3월 31일 수정).</p>
       <p>매장: <a href="https://www.data.go.kr/data/15154791/openapi.do" target="_blank" rel="noopener">행정안전부 안전상비의약품 판매업소</a> 가운데 영업 중인 곳(<span id="storeD"></span>까지 갱신). 약국: <a href="https://www.data.go.kr/data/15000576/openapi.do" target="_blank" rel="noopener">국립중앙의료원 전국 약국 정보</a>(2026년 12월 30일 받음)의 요일별 운영시간을 지금 시각과 비교해요. 임시 휴무나 격주 휴무는 알 수 없어요. 거리는 직선거리예요. 위치 좌표는 이 기기 안에서만 계산하고 보내지 않아요. ‘밤거리약국’은 지어낸 이름입니다.</p>
       <p>약 모양, 색, 크기, 성분: <a href="https://nedrug.mfds.go.kr/searchDrug" target="_blank" rel="noopener">식품의약품안전처 의약품안전나라</a>(2026년 12월 30일 확인). 알약은 식품의약품안전처 <a href="https://www.data.go.kr/data/15057639/openapi.do" target="_blank" rel="noopener">의약품 낱알식별 정보</a>의 사진에서 배경을 지운 것이고, 서로 실제 크기 비율이에요. 상자, 병, 포는 실물의 색을 보고 그린 그림이라 실제 포장과 달라요. 앞에 알약이나 병 없이 상자만 있는 것은 이름만으로 제품을 가릴 수 없는 약입니다.</p>
@@ -92,15 +193,17 @@
   <h2 id="dn" tabindex="-1" autofocus></h2><span id="dp"></span><div id="dbox"></div>
   <button class="blister" id="db" type="button" aria-label="알약 뒤집기"></button>
   <p id="ds"></p>
+  <a id="srcDlg" href="https://www.genrank.com/ko-kr/q/health-otc-best-cold-medicine-2" target="_blank" rel="noopener"></a>
   <ul><li id="di"></li><li>한 번에 1개 포장만 살 수 있어요.</li><li>12세 미만에게는 팔지 않아요.</li><li>포장의 주의사항을 읽고, 증상이 심하면 119에 전화하세요.</li></ul>
   <div class="row"><button class="btn main" id="go">가까운 편의점 찾기</button><button class="btn" id="close">닫기</button></div>
 </div></dialog>
-<noscript>이 화면은 자바스크립트가 필요합니다. 편의점에서 파는 감기약은 판콜에이내복액과 판피린티정입니다.</noscript>
-<script src="answers.js"></script>
-<script src="data.js"></script>
-<script src="pill.js"></script>
-<script src="app.js"></script>
-<script src="hours.js"></script>
-<script src="stores.js"></script>
+<noscript>셔터와 매장 찾기는 자바스크립트가 필요합니다. AI가 추천한 감기약, 두통약, 소화제, 파스, 비염약 가운데 편의점에서 살 수 있는 것을 셔터를 내려 확인하고, 가까운 편의점과 지금 문 연 약국을 찾으세요.</noscript>
+<script src="./answers.js"></script>
+<script src="./data.js"></script>
+<script src="./pill.js"></script>
+<script src="./shelf.js"></script>
+<script src="./app.js"></script>
+<script src="./hours.js"></script>
+<script src="./stores.js"></script>
 </body>
 </html>

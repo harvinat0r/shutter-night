@@ -1,8 +1,10 @@
 """GenRank.com API에서 증상별 AI 답을 받아 site/answers.js를 만든다.
 
+새 주가 나오면 지금 값을 prev로 남겨 무엇이 달라졌는지 보여 준다. 달라진 값이 없으면 파일을 고치지 않는다.
+
     python3 tools/fetch_genrank.py
 
-키는 환경 변수나 .env의 GENRANK_API_KEY에서 읽는다. 질문 3개라 하루 한도에서 3건을 쓴다.
+키는 환경 변수나 .env의 GENRANK_API_KEY에서 읽는다. 받은 뒤에는 node tools/build_pages.mjs로 화면을 다시 만든다.
 """
 import json
 import os
@@ -18,6 +20,8 @@ QUESTIONS = {
     "감기": "health-otc-best-cold-medicine-2",
     "두통": "health-otc-best-pain-relief",
     "체함": "health-otc-best-digestive",
+    "근육통": "health-otc-best-pain-patch",
+    "비염": "health-otc-best-allergy",
 }
 MIN_ANSWERS = 4  # 이보다 적게 나온 이름은 진열하지 않는다
 
@@ -78,8 +82,27 @@ def build(data):
     }
 
 
+def with_previous(new, old):
+    """새 주면 옛 값을 prev로 옮기고, 같은 주면 이미 있던 prev를 이어받는다."""
+    if not old:
+        return new
+    if old["to"] < new["to"]:
+        prev = {"to": old["to"], "symptoms": {k: s["items"] for k, s in old["symptoms"].items()}}
+    else:
+        prev = old.get("prev")
+    return {**new, "prev": prev} if prev else new
+
+
+def saved():
+    path = ROOT / "site/answers.js"
+    return json.loads(path.read_text().split("const ANSWERS = ", 1)[1].rstrip().rstrip(";")) if path.exists() else None
+
+
 if __name__ == "__main__":
-    answers = build(fetch(read_key()))
+    old = saved()
+    answers = with_previous(build(fetch(read_key())), old)
+    if old and {**old, "fetched": ""} == {**answers, "fetched": ""}:
+        sys.exit(print("달라진 값이 없습니다:", answers["to"]))
     body = json.dumps(answers, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     (ROOT / "site/answers.js").write_text(
         "// tools/fetch_genrank.py가 만든 파일. 손으로 고치지 않는다. Source: GenRank.com\n"

@@ -87,6 +87,8 @@ def cut(image, mask):
     out = image.convert("RGBA")
     out.putalpha(Image.fromarray(alpha))
     out = out.crop(Image.fromarray(alpha).point(lambda v: 255 * (v > 8)).getbbox())
+    if out.height > out.width * 1.05:  # 세워 찍은 면은 눕혀서 다른 면과 방향을 맞춘다
+        out = out.transpose(Image.Transpose.ROTATE_90)
     return out.resize((WIDTH, round(WIDTH * out.height / out.width)), Image.LANCZOS)
 
 

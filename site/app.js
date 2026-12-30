@@ -2,18 +2,8 @@
   const $ = id => document.getElementById(id);
   const GRIP = 50;
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-  // 이름이 달라도 같은 제품이면 답이 많은 이름 하나만, 최대 12개를 진열한다
-  const SHELF = Object.fromEntries(Object.entries(ANSWERS.symptoms).map(([k, { items }]) => {
-    const seen = new Set();
-    return [k, items.map(([name, count]) => [name, count, ...(NAMES[name] || [])]).filter(([, , look]) => {
-      if (look && seen.has(look)) return false;
-      return seen.add(look);
-    }).slice(0, 12)];
-  }));
-  const day = s => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
-  // 받침에 맞춰 은/는을 붙인다
-  const topic = w => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c < 0 || c > 11171 ? '은(는)' : c % 28 ? '은' : '는'); };
-  let symptom = SHELF[store.get('symptom')] ? store.get('symptom') : '감기';
+  const page = document.documentElement.dataset.symptom;
+  let symptom = page || (SHELF[store.get('symptom')] ? store.get('symptom') : '감기');
   let pos = 0, goal = 0, raf = 0, wasShut = false, drag = null, cells = [], shown = null;
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   const put = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
@@ -24,42 +14,27 @@
     if (cls) e.className = cls;
     return e;
   };
-  // 상자 앞에 알약 한 알이나 병, 포를 놓고, 제품을 가릴 수 없는 이름은 상자만 놓는다
   const drug = (look, name, px, w) => {
-    const d = el('div', null, 'drug'), item = LOOK[look];
-    d.innerHTML = crate(look || name, w) + (item ? pill(item, px * (item.mm ? .62 : 1)) : '');
-    return d;
+    const d = el('div'); d.innerHTML = drugHTML(look, name, px, w);
+    return d.firstChild;
   };
-  const press = (box, v) => [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  const chips = (box, keys, fn) => box.append(...keys.map(k => {
-    const b = el('button', k); b.type = 'button'; b.dataset.v = k; b.onclick = () => fn(k); return b;
-  }));
-
-  // 이름만으로 제품을 가릴 수 없는 약의 수
-  const vague = () => SHELF[symptom].filter(m => !m[2]).length;
   const wide = matchMedia('(min-width:900px)');
 
   function load() {
-    press($('pick'), symptom);
-    const { slug, answers } = ANSWERS.symptoms[symptom], items = SHELF[symptom], sold = items.filter(m => m[3]).length;
-    $('total').textContent = answers;
-    $('src').href = 'https://www.genrank.com/ko-kr/q/' + slug;
-    $('shelf').replaceChildren(...items.map(([name, count, look]) => {
-      const c = el('div', null, 'item'), t = el('div', null, 'tag');
-      t.append(el('b', name, name.length > 8 ? 'long' : ''), el('i', count)); c.setAttribute('role', 'listitem');
-      t.children[1].before(el('span', ', AI 답 ', 'sr')); t.append(el('span', '개에 나옴', 'sr')); c.append(drug(look, name, 2.9, 54), t); return c;
-    }));
-    cells = [...$('shelf').children];
-    // 빈 칸에도 선반을 잇는다
-    while ($('shelf').children.length % 3) { const c = el('div', null, 'item'); c.setAttribute('aria-hidden', 'true'); $('shelf').append(c); }
-    $('paperT').textContent = `AI가 답한 약 ${items.length}개 중`;
-    $('paperN').textContent = sold + '개';
-    $('paperP').textContent = `가장 많이 나온 ${topic(items[0][0])} ${items[0][3] ? '팔아요' : '안 팔아요'}`;
-    $('paperU').textContent = vague() ? `${vague()}개는 이름만으로 알 수 없어요` : '';
-    $('leftN').textContent = items.length - sold + '개';
-    $('left').replaceChildren(...items.filter(m => !m[3]).map(m => {
-      const l = el('li'); l.append(el('b', m[0]), el('span', m[4] || (m[2] ? '편의점 목록에 없음' : '이름만으로는 모름'))); return l;
-    }));
+    [...$('pick').children].forEach(b => b.dataset.v === symptom ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    const items = SHELF[symptom], paper = paperOf(symptom), change = changeOf(symptom);
+    document.title = titleOf(symptom);
+    $('what').textContent = topic(PAGES[symptom].what);
+    $('total').textContent = ANSWERS.symptoms[symptom].answers;
+    $('src').href = $('srcTop').href = $('srcDlg').href = sourceUrl(symptom);
+    $('srcTop').textContent = sourceText(symptom);
+    $('change').textContent = change;
+    $('shelf').innerHTML = shelfHTML(symptom);
+    cells = [...$('shelf').children].slice(0, items.length);
+    $('paperT').textContent = paper.top; $('paperN').textContent = paper.n; $('paperB').textContent = paper.word;
+    $('paperP').textContent = paper.first; $('paperU').textContent = paper.vague;
+    $('leftN').textContent = items.length - soldOf(symptom).length + '개';
+    $('left').innerHTML = leftHTML(symptom);
     shown = null;
     move(pos);
   }
@@ -119,10 +94,15 @@
     $('bld').classList.toggle('open', fell.length > 0);
     put('hour', shut ? '영업 끝' : '영업 중');
     put('grip', shut ? '셔터 올리기' : '셔터를 내려 보세요');
-    put('auto', !shut ? '셔터 내리기' : wide.matches ? '셔터 올리기' : '가까운 편의점 찾기');
+    // 편의점에서 파는 약이 없는 증상은 문 연 약국으로 보낸다
+    const none = !soldOf(symptom).length;
+    put('auto', !shut ? '셔터 내리기' : wide.matches || none ? '셔터 올리기' : '가까운 편의점 찾기');
+    put('hint', shut && none ? '편의점에는 없어요. 지금 문 연 약국을 찾아보세요' : '셔터를 내리면 여기서 파는 약만 떨어져요');
+    $('auto').classList.toggle('main', !(shut && none));
+    $('goPh').classList.toggle('main', shut && none);
     $('shelf').inert = shut;
     put('cvT', fell.length ? '눌러서 크게 보기' : '24시간');
-    put('say', shut ? `${symptom}. AI가 답한 약 ${items.length}개 중 편의점에서 파는 약은 ${fell.length}개: ${fell.map(k => SOLD[k].name).join(', ')}.${vague() ? ` ${vague()}개는 이름만으로 알 수 없음` : ''}` : '');
+    put('say', shut ? `${symptom}. AI가 답한 약 ${items.length}개 중 편의점에서 파는 약은 ${fell.length}개${fell.length ? ': ' + fell.map(k => SOLD[k].name).join(', ') : ''}.${vagueOf(symptom) ? ` ${vagueOf(symptom)}개는 이름만으로 알 수 없음` : ''}` : '');
     if (shut && (!wasShut || swap) && !still.matches) {
       s.querySelector('.paper').animate(swap
         ? [{ transform: 'translateY(-16px) rotate(-4deg)', opacity: 0 }, { transform: 'none', opacity: 1 }]
@@ -168,7 +148,7 @@
   }
 
   function show(k) {
-    const { name, look, n, unit, type, ing } = SOLD[k], { mm } = LOOK[look];
+    const { name, look, n, unit, type, ing, warn } = SOLD[k], { mm } = LOOK[look];
     $('dn').textContent = name;
     $('dp').textContent = `${type} · ${n}${unit}`;
     $('dbox').innerHTML = crate(look, 104);
@@ -176,12 +156,28 @@
     $('db').classList.remove('back'); $('db').disabled = !mm;
     $('db').setAttribute('aria-label', mm ? '알약 뒤집기' : name + ' 그림');
     if (mm) $('db').setAttribute('aria-pressed', 'false'); else $('db').removeAttribute('aria-pressed');
-    $('ds').textContent = mm ? `알약 크기 ${mm[0]} × ${mm[1]}mm · 누르면 뒤집혀요` : '상자와 병은 색만 맞춘 그림이에요';
-    $('di').textContent = ing ? `${ing}이 든 약이에요. 같은 성분이 든 다른 약과 함께 먹지 않도록 약사에게 물어보세요.` : '';
+    $('ds').textContent = mm ? `알약 크기 ${mm[0]} × ${mm[1]}mm · 누르면 뒤집혀요` : LOOK[look].kind === 'patch' ? '상자와 파스는 모양만 그린 그림이에요' : '상자와 병은 색만 맞춘 그림이에요';
+    $('di').textContent = ing ? `${ing}이 든 약이에요. 같은 성분이 든 다른 약과 함께 먹지 않도록 약사에게 물어보세요.` : warn || '';
+    const [said, count] = SHELF[symptom].find(m => m[3] === k);
+    $('srcDlg').textContent = `AI 답 ${ANSWERS.symptoms[symptom].answers}개 중 ${count}개에 ‘${said}’로 나옴. ${sourceText(symptom)}`;
     $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
 
-  chips($('pick'), Object.keys(SHELF), k => { symptom = k; store.set('symptom', k); load(); });
+  // 증상마다 주소가 있다. 셔터를 내린 채로 바꿀 수 있게 화면은 새로 열지 않는다
+  $('pick').onclick = e => {
+    const a = e.target.closest('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (a.dataset.v === symptom) return;
+    symptom = a.dataset.v; store.set('symptom', symptom);
+    history.pushState(null, '', `${ROOT}${PAGES[symptom].path}/`);
+    load();
+  };
+  const first = symptom;
+  addEventListener('popstate', () => {
+    symptom = Object.keys(PAGES).find(k => location.pathname.includes(`/${PAGES[k].path}/`)) || first;
+    load();
+  });
 
   // 끌기는 손잡이에서만 받는다. 셔터 면에서는 화면이 그대로 스크롤된다
   const s = $('shutter'), g = s.querySelector('.grip'), calm = () => s.classList.remove('nudge');
@@ -216,7 +212,7 @@
     if (step) { e.preventDefault(); calm(); glide(goal + step); }
   };
   const goStores = () => { $('whereT').focus({ preventScroll: true }); $('where').scrollIntoView(); };
-  $('auto').onclick = () => { calm(); if (pos > .97 && !wide.matches) { $('go').click(); return; } glide(pos > .97 ? 0 : 1); };
+  $('auto').onclick = () => { calm(); if (pos > .97 && !wide.matches && soldOf(symptom).length) { $('go').click(); return; } glide(pos > .97 ? 0 : 1); };
   $('db').onclick = () => $('db').setAttribute('aria-pressed', $('db').classList.toggle('back'));
   $('close').onclick = () => $('dlg').close();
   $('go').onclick = () => { $('dlg').close(); goStores(); };

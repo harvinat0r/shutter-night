@@ -1,0 +1,33 @@
+# GenRank.com의 새 주 결과가 나왔는지 매일 확인하고, 달라졌으면 화면을 다시 만들어 배포한다.
+# 저장소 비밀 값 GENRANK_API_KEY가 없으면 아무것도 하지 않는다.
+name: refresh
+on:
+  schedule:
+    - cron: "20 21 * * *" # 한국 시간 오전 6시 20분
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: env.GENRANK_API_KEY != ''
+        run: |
+          python3 tools/fetch_genrank.py
+          node tools/build_pages.mjs
+          python3 -m unittest discover tests
+          if [ -n "$(git status --porcelain site)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site
+            git commit -m "GenRank.com 새 주 결과로 진열장을 바꾼다"
+            git push
+            gh workflow run pages.yml --ref main
+          fi

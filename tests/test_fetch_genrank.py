@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from fetch_genrank import QUESTIONS, build, count
+from fetch_genrank import QUESTIONS, build, count, with_previous
 
 
 def result(slug, cells):
@@ -29,6 +29,15 @@ class FetchTest(unittest.TestCase):
         data = {"meta": {"generated_at": "x"}, "results": [result(QUESTIONS["감기"], [("m1", "a", 4)])]}
         with self.assertRaises(ValueError):
             build(data)
+
+    def test_new_week_keeps_the_old_counts(self):
+        old = {"to": "2026-12-27", "symptoms": {"감기": {"items": [["가약", 5]]}}}
+        new = {"to": "2027-01-03", "symptoms": {}}
+        got = with_previous(new, old)
+        self.assertEqual(got["prev"], {"to": "2026-12-27", "symptoms": {"감기": [["가약", 5]]}})
+        # 같은 주를 다시 받아도 비교 대상은 그대로다
+        self.assertEqual(with_previous(new, got)["prev"], got["prev"])
+        self.assertNotIn("prev", with_previous(new, {**new}))
 
 
 if __name__ == "__main__":
