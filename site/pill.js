@@ -3,7 +3,6 @@
 const pill = (look, pxPerMm) => {
   const k = pxPerMm;
   const svg = (w, h, px, body) => `<svg viewBox="0 0 ${w} ${h}" width="${(w * px).toFixed(1)}" height="${(h * px).toFixed(1)}" aria-hidden="true">${body}</svg>`;
-  if (!look) return svg(16, 12, k * .82, '<path d="M1 3h10v8H1z" fill="#d9d5ca"/><path d="M1 3l2-2h10l-2 2z" fill="#f1eee5"/><path d="M11 3l2-2v8l-2 2z" fill="#aaa598"/><text x="6" y="9.300" font-size="6.500" font-weight="700" text-anchor="middle" fill="#6d695f">?</text>');
   if (look.mm) {
     const [w, h] = look.mm.map(v => (v * k).toFixed(1));
     const side = s => `<img src="pills/${look.seq}-${s}.webp" width="${w}" height="${h}" alt="" draggable="false">`;
@@ -24,4 +23,18 @@ const pill = (look, pxPerMm) => {
     ${text(a, kind === 'stick' ? 5.5 : 9, words[0])}${text(b, kind === 'stick' ? 5 : 7, words[1])}
     <path d="M1 1h${W - 2}v${H - 2}H1z" fill="url(#round)"/>
     <path d="M1 1h${W - 2}v3H1zM1 ${H - 4}h${W - 2}v3H1z" fill="#000" opacity=".13"/><path d="M2 2.500h${W - 4}M2 ${H - 2.5}h${W - 4}" stroke="#fff" stroke-width=".7" stroke-dasharray="1 .7" opacity=".7"/>`);
+};
+// 약 상자를 비스듬히 본 그림. w는 화면 폭(px)이다. BOX에 없는 이름은 흰 상자에 그 이름을 쓴다
+const crate = (key, w) => {
+  const safe = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const [face, band, ink, name, sub] = (Object.hasOwn(BOX, key) && BOX[key]) || ['#f4f1e8', '#8f8a7c', '#3b3a36', key];
+  const size = Math.min(16, 50 / name.length);
+  const light = hex => [1, 3, 5].reduce((n, i) => n + parseInt(hex.slice(i, i + 2), 16), 0) > 420;
+  return `<svg class="crate" viewBox="0 0 66 42" width="${w}" height="${(w * 42 / 66).toFixed(1)}" aria-hidden="true">
+    <path d="M1 7l6-6h58l-6 6z" fill="${face}"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity=".45"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="${band}"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".28"/>
+    <path d="M1 7h58v34H1z" fill="${face}"/><path d="M1 33h58v8H1z" fill="${band}"/><path d="M1 30.500q29-5 58 1V34H1z" fill="${band}"/>
+    <text x="30" y="${20 + size * .2}" font-size="${size}" font-weight="800" text-anchor="middle" fill="${ink}">${safe(name)}</text>
+    ${sub ? `<text x="4" y="39.300" font-size="6.500" font-weight="800" fill="${light(band) ? '#1b1b1b' : '#fff'}">${safe(sub)}</text>` : ''}
+    <path d="M1 7h58v34H1z" fill="none" stroke="#000" stroke-opacity=".16" stroke-width=".6"/></svg>`;
 };

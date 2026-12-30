@@ -22,8 +22,12 @@
     if (cls) e.className = cls;
     return e;
   };
-  // pill()은 data.js의 고정 값으로만 HTML을 만든다
-  const drug = (look, px) => { const d = el('div', null, 'drug'); d.innerHTML = pill(LOOK[look], px); return d; };
+  // 알약은 상자 앞에 한 알을 놓고, 병과 포는 그대로, 제품을 가릴 수 없는 이름은 상자만 놓는다
+  const drug = (look, name, px, w) => {
+    const d = el('div', null, 'drug'), item = LOOK[look];
+    d.innerHTML = (!item || item.mm ? crate(look || name, w) : '') + (item ? pill(item, px * (item.mm ? .62 : 1)) : '');
+    return d;
+  };
   const press = (box, v) => [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   const chips = (box, keys, fn) => box.append(...keys.map(k => {
     const b = el('button', k); b.type = 'button'; b.dataset.v = k; b.onclick = () => fn(k); return b;
@@ -36,7 +40,7 @@
     $('src').href = 'https://www.genrank.com/ko-kr/q/' + slug;
     $('shelf').replaceChildren(...items.map(([name, count, look]) => {
       const c = el('div', null, 'item'), t = el('div', null, 'tag');
-      t.append(el('b', name, name.length > 8 ? 'long' : ''), el('i', count)); c.append(drug(look, 2.9), t); return c;
+      t.append(el('b', name, name.length > 8 ? 'long' : ''), el('i', count)); c.append(drug(look, name, 2.9, 54), t); return c;
     }));
     cells = [...$('shelf').children];
     $('paperT').textContent = `AI가 부른 약 ${items.length}개 중`;
@@ -83,7 +87,7 @@
       b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-label', name + ' 크게 보기');
       // 긴 이름은 뜻이 끊기는 자리에서만 줄을 바꾼다
       name.split(/(?<=훼스탈|닥터|판콜에이|타이레놀정)/).forEach((part, i) => { if (i) t.append(el('wbr')); t.append(part); });
-      b.append(drug(look, 4), t); b.onclick = () => show(k); return b;
+      b.append(drug(look, name, 3.6, 58), t); b.onclick = () => show(k); return b;
     }));
   }
 
@@ -91,9 +95,10 @@
     const { name, look, n, unit, type, ing } = SOLD[k], { mm } = LOOK[look];
     $('dn').textContent = name;
     $('dp').textContent = `${type} · ${n}${unit}`;
+    $('dbox').innerHTML = mm ? crate(look, 104) : '';
     $('db').innerHTML = pill(LOOK[look], mm ? (n > 6 ? 4.2 : 5) : 7).repeat(n);
     $('db').classList.remove('back'); $('db').disabled = !mm;
-    $('ds').textContent = mm ? `실제 크기 ${mm[0]} × ${mm[1]}mm · 약을 누르면 뒤집혀요` : '병은 그림이라 실제 포장과 달라요';
+    $('ds').textContent = mm ? `실제 크기 ${mm[0]} × ${mm[1]}mm · 약을 누르면 뒤집혀요` : '병은 색만 맞춘 그림이에요';
     $('di').textContent = ing ? `${ing}이 든 약이에요. 같은 성분이 든 다른 약과 함께 먹지 않도록 약사에게 물어보세요.` : '';
     $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
