@@ -48,6 +48,18 @@ def fetch(key):
         sys.exit(f"GenRank API {error.code}: {error.read(300).decode(errors='replace')}")
 
 
+def store_mentions(result, week):
+    """그 주의 답 가운데 본문에서 편의점을 말한 답을 센다. 링크 제목에만 나온 것은 뺀다.
+
+    약국이라고 콕 집어 물은 질문은 편의점을 말하지 않는 게 당연하므로 세지 않는다.
+    """
+    if "약국" in result["question"]["text"]:
+        return None
+    texts = [r["response_text"] for r in result.get("responses", []) if r["week_start"] == week and r.get("response_text")]
+    bare = [re.sub(r"\[[^\]]*\]\([^)]*\)|https?://\S+", "", t) for t in texts]
+    return [len(bare), sum("편의점" in t for t in bare)] if bare else None
+
+
 def count(result):
     """질문 하나의 4주 셀을 모델 구분 없이 더해 이름별 답 수를 센다."""
     names = {e["id"]: e["name"] for e in result["entities"]}
@@ -63,6 +75,7 @@ def count(result):
         "slug": result["question"]["slug"],
         "question": result["question"]["text"],
         "answers": sum(trials.values()),
+        "store": store_mentions(result, result["cells_4w"]["to_week"]),
         "items": sorted(items, key=lambda item: (-item[1], item[0])),
     }
 

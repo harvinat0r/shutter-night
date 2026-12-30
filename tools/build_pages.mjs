@@ -13,7 +13,7 @@ import vm from 'node:vm';
 const site = new URL('../site/', import.meta.url).pathname;
 const URL_ = 'https://harvinat0r.github.io/shutter-night/';
 const read = f => readFileSync(join(site, f), 'utf8');
-const names = 'ANSWERS,PAGES,SHELF,SOLD,LOOK,esc,day,topic,week,sourceUrl,sourceText,soldOf,shelfHTML,leftHTML,paperOf,changeOf,titleOf,drugHTML';
+const names = 'ANSWERS,PAGES,SHELF,SOLD,LOOK,esc,day,topic,week,sourceUrl,sourceText,soldOf,shelfHTML,leftHTML,paperOf,changeOf,titleOf,drugHTML,storeSum,factHTML';
 const D = vm.runInNewContext(['answers.js', 'data.js', 'pill.js', 'shelf.js'].map(read).join('\n') + `\n;({${names}})`);
 const template = readFileSync(new URL('page.html', import.meta.url), 'utf8');
 
@@ -26,10 +26,10 @@ function render(k, home) {
       : `AI가 답한 ${what} ${items.length}개 중 편의점에서 파는 것은 ${sold.length}개${list && ` (${list})`}. ${paper.first.replace(/요$/, '요.')} GenRank.com ${D.week(D.ANSWERS.to)}, AI 답 ${D.ANSWERS.symptoms[k].answers}개 기준.`,
     url: URL_ + (home ? '' : path + '/'), image: `${URL_}og/${home ? 'home' : path}.png`,
     what: D.topic(what), total: D.ANSWERS.symptoms[k].answers, source: D.sourceUrl(k), sourceText: D.sourceText(k), change: D.changeOf(k),
-    paperT: paper.top, paperN: paper.n, paperB: paper.word, paperP: paper.first, paperU: paper.vague, leftN: items.length - sold.length + '개',
+    paperT: paper.top, paperN: paper.n, paperB: paper.word, paperP: paper.first, paperU: paper.fact || paper.vague, factN: D.storeSum[0], factS: D.storeSum[1], factWeek: D.week(D.ANSWERS.to), leftN: items.length - sold.length + '개',
   };
   const html = {
-    symptom: home ? '' : ` data-symptom="${k}"`, shelf: D.shelfHTML(k, root), left: D.leftHTML(k),
+    symptom: home ? '' : ` data-symptom="${k}"`, shelf: D.shelfHTML(k, root), left: D.leftHTML(k), fact: D.factHTML(),
     pick: Object.keys(D.PAGES).map(s => `<a href="${root}${D.PAGES[s].path}/" data-v="${s}"${s === k ? ' aria-current="page"' : ''}>${s}</a>`).join(''),
   };
   return template.replace(/\{\{(\w+)\}\}/g, (all, key) => {

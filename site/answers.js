@@ -2,13 +2,17 @@
 const ANSWERS = {
  "from": "2026-12-06",
  "to": "2026-12-27",
- "fetched": "2026-12-30T04:45:04.914Z",
+ "fetched": "2026-12-30T05:10:10.479Z",
  "min": 4,
  "symptoms": {
   "감기": {
    "slug": "health-otc-best-cold-medicine-2",
    "question": "종합감기약 중에 많이 먹는 제품 뭐야?",
    "answers": 24,
+   "store": [
+    6,
+    2
+   ],
    "items": [
     [
      "판피린큐",
@@ -72,6 +76,10 @@ const ANSWERS = {
    "slug": "health-otc-best-pain-relief",
    "question": "두통에 먹는 진통제 추천해 줘",
    "answers": 24,
+   "store": [
+    6,
+    1
+   ],
    "items": [
     [
      "타이레놀",
@@ -119,6 +127,10 @@ const ANSWERS = {
    "slug": "health-otc-best-digestive",
    "question": "체했을 때 먹는 소화제 추천해 줘",
    "answers": 24,
+   "store": [
+    6,
+    2
+   ],
    "items": [
     [
      "베아제",
@@ -170,6 +182,10 @@ const ANSWERS = {
    "slug": "health-otc-best-pain-patch",
    "question": "근육통에 붙이는 파스 추천해 줘",
    "answers": 24,
+   "store": [
+    6,
+    0
+   ],
    "items": [
     [
      "케토톱",
@@ -193,6 +209,7 @@ const ANSWERS = {
    "slug": "health-otc-best-allergy",
    "question": "약국에서 살 수 있는 비염약 추천해 줘",
    "answers": 24,
+   "store": null,
    "items": [
     [
      "알레그라",

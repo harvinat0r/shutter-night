@@ -29,12 +29,29 @@ const shelfHTML = (k, root) => {
   return cells.join('');
 };
 const leftHTML = k => SHELF[k].filter(m => !m[3]).map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[4] || (m[2] ? NOT_SOLD : '이름만으로는 모름'))}</span></li>`).join('');
+// 이번 주 답 가운데 편의점을 말한 답의 수. 약국이라고 물은 질문은 세지 않아 빈 글이다
+const storeFact = k => {
+  const [n, said] = ANSWERS.symptoms[k].store || [];
+  return !n ? '' : said ? `이번 주 답 ${n}개 중 ${said}개만 편의점을 말해요` : `이번 주 답 ${n}개 모두 편의점 말이 없어요`;
+};
+const asked = Object.keys(PAGES).filter(k => ANSWERS.symptoms[k].store);
+const storeSum = asked.reduce(([n, s], k) => [n + ANSWERS.symptoms[k].store[0], s + ANSWERS.symptoms[k].store[1]], [0, 0]);
+const factHTML = () => asked.map(k => {
+  const [n, said] = ANSWERS.symptoms[k].store;
+  return `<li><a href="${sourceUrl(k)}" target="_blank" rel="noopener">${k}</a><span class="dots" aria-hidden="true">${'<i class="on"></i>'.repeat(said)}${'<i></i>'.repeat(n - said)}</span><span>${n}개 중 ${said}개</span></li>`;
+}).join('');
+// 가족이나 친구에게 보낼 글
+const shareOf = k => {
+  const sold = soldOf(k), { what } = PAGES[k], top = SHELF[k][0];
+  return (sold.length ? `약국 닫았을 때 편의점에서 파는 ${what}: ${sold.map(m => SOLD[m[3]].name).join(', ')}.` : `${topic(what)} 편의점에 없어. 문 연 약국을 찾아야 해.`)
+    + (sold.length && !top[3] ? ` AI가 가장 많이 답한 ${topic(top[0])} 편의점에서 안 팔아.` : '');
+};
 const paperOf = k => {
   const items = SHELF[k], sold = soldOf(k).length, vague = vagueOf(k);
   return {
     top: `AI가 답한 약 ${items.length}개 중`, n: sold + '개', word: sold ? '편의점에서 팔아요' : '편의점에는 없어요',
     first: `가장 많이 나온 ${topic(items[0][0])} ${items[0][3] ? '팔아요' : '안 팔아요'}`,
-    vague: vague ? `${vague}개는 이름만으로 알 수 없어요` : '',
+    fact: storeFact(k), vague: vague ? `${vague}개는 이름만으로 알 수 없어요` : '',
   };
 };
 // 지난 집계와 달라진 약. 지난 집계를 아직 보관하지 않았으면 빈 글

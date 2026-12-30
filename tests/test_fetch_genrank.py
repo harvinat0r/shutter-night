@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from fetch_genrank import QUESTIONS, build, count, with_previous
+from fetch_genrank import QUESTIONS, build, count, store_mentions, with_previous
 
 
 def result(slug, cells):
@@ -29,6 +29,14 @@ class FetchTest(unittest.TestCase):
         data = {"meta": {"generated_at": "x"}, "results": [result(QUESTIONS["감기"], [("m1", "a", 4)])]}
         with self.assertRaises(ValueError):
             build(data)
+
+    def test_store_mentions_skip_link_titles_and_pharmacy_questions(self):
+        def answers(question, *texts):
+            return {"question": {"text": question}, "responses": [{"week_start": "w", "response_text": t} for t in texts]}
+        texts = ["편의점에서도 팝니다", "[편의점 두통약](https://a.kr/편의점)", "약국에서 사세요"]
+        self.assertEqual(store_mentions(answers("추천해 줘", *texts), "w"), [3, 1])
+        self.assertIsNone(store_mentions(answers("추천해 줘", *texts), "다른 주"))
+        self.assertIsNone(store_mentions(answers("약국에서 살 수 있는 약", *texts), "w"))
 
     def test_new_week_keeps_the_old_counts(self):
         old = {"to": "2026-12-27", "symptoms": {"감기": {"items": [["가약", 5]]}}}

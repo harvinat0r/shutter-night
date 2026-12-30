@@ -24,6 +24,7 @@
     [...$('pick').children].forEach(b => b.dataset.v === symptom ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     const items = SHELF[symptom], paper = paperOf(symptom), change = changeOf(symptom);
     document.title = titleOf(symptom);
+    $('sent').textContent = ''; $('send').textContent = '보내기';
     $('what').textContent = topic(PAGES[symptom].what);
     $('total').textContent = ANSWERS.symptoms[symptom].answers;
     $('src').href = $('srcTop').href = $('srcDlg').href = sourceUrl(symptom);
@@ -32,7 +33,7 @@
     $('shelf').innerHTML = shelfHTML(symptom);
     cells = [...$('shelf').children].slice(0, items.length);
     $('paperT').textContent = paper.top; $('paperN').textContent = paper.n; $('paperB').textContent = paper.word;
-    $('paperP').textContent = paper.first; $('paperU').textContent = paper.vague;
+    $('paperP').textContent = paper.first; $('paperU').textContent = paper.fact || paper.vague;
     $('leftN').textContent = items.length - soldOf(symptom).length + '개';
     $('left').innerHTML = leftHTML(symptom);
     shown = null;
@@ -97,6 +98,7 @@
     // 편의점에서 파는 약이 없는 증상은 문 연 약국으로 보낸다
     const none = !soldOf(symptom).length;
     put('auto', !shut ? '셔터 내리기' : wide.matches || none ? '셔터 올리기' : '가까운 편의점 찾기');
+    $('send').hidden = !shut;
     put('hint', shut && none ? '편의점에는 없어요. 지금 문 연 약국을 찾아보세요' : '셔터를 내리면 여기서 파는 약만 떨어져요');
     $('auto').classList.toggle('main', !(shut && none));
     $('goPh').classList.toggle('main', shut && none);
@@ -213,6 +215,13 @@
   };
   const goStores = () => { $('whereT').focus({ preventScroll: true }); $('where').scrollIntoView(); };
   $('auto').onclick = () => { calm(); if (pos > .97 && !wide.matches && soldOf(symptom).length) { $('go').click(); return; } glide(pos > .97 ? 0 : 1); };
+  // 휴대폰은 공유 창을 열고, 없으면 글과 주소를 복사한다
+  $('send').onclick = async () => {
+    const text = shareOf(symptom), url = `${ROOT}${PAGES[symptom].path}/`;
+    if (navigator.share) { try { await navigator.share({ text, url }); } catch { /* 보내지 않고 닫음 */ } return; }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); $('sent').textContent = '복사했어요. 대화창에 붙여 넣으세요.'; $('send').textContent = '복사했어요'; }
+    catch { $('sent').textContent = `복사하지 못했어요. 주소: ${url}`; }
+  };
   $('db').onclick = () => $('db').setAttribute('aria-pressed', $('db').classList.toggle('back'));
   $('close').onclick = () => $('dlg').close();
   $('go').onclick = () => { $('dlg').close(); goStores(); };

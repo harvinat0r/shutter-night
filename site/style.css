@@ -136,3 +136,8 @@ dialog[open]{animation:rise .22s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop
 .seg a{display:grid;place-items:center;text-decoration:none}.seg a:active{scale:.98}#pick a{padding:0 2px}
 header .from{margin:-6px 0 8px;font-size:13.5px;line-height:24px}header .from a{display:inline-block;color:#dfe8ef;text-underline-offset:3px}#change:not(:empty){display:block;color:#ffd45c}
 #srcDlg{font-size:13.5px;color:#0c6856}
+/* AI 답이 편의점을 말했는지. 점 하나가 답 하나다 */
+#paperU{color:#a3281e;font-weight:700}#send{font:inherit;font-size:15px;font-weight:700;color:#0c5a49;background:#fff;border:0;border-radius:8px;min-height:44px;margin:-8px -8px -8px 12px;padding:0 14px;cursor:pointer}#cvT{margin-left:auto}#sent{flex-basis:100%}#send[hidden],#sent:empty{display:none}
+#fact h2{font-size:21px;line-height:1.35}#fact p{margin-top:6px;font-size:15px}#fact .note{font-size:14px;color:#566370}#fact ul{margin:10px 0}
+#fact li{display:grid;grid-template-columns:4em 1fr auto;align-items:center;min-height:44px;border-bottom:1px solid #dbe1e5;font-size:15px}#fact li a{line-height:44px}
+.dots{display:flex;gap:6px}.dots i{width:15px;height:15px;border-radius:50%;border:2px solid #93a0a9}.dots .on{background:var(--mint);border-color:var(--mint)}
