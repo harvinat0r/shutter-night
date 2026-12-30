@@ -30,11 +30,14 @@ const crate = (key, w) => {
   const [face, band, ink, name, sub] = (Object.hasOwn(BOX, key) && BOX[key]) || ['#f4f1e8', '#8f8a7c', '#3b3a36', key];
   const size = Math.min(16, 50 / name.length);
   const light = hex => [1, 3, 5].reduce((n, i) => n + parseInt(hex.slice(i, i + 2), 16), 0) > 420;
+  const pale = light(face), sum = [...name].reduce((n, c) => n + c.charCodeAt(0), 0) % 53 % 4;
+  // 앞면 띠 모양 네 가지. 옆면 띠는 앞면 띠가 끝난 높이에서 이어진다
+  const [wave, y] = [['M1 30.500q29-5 58 1V41H1z', 31.5], ['M1 34L59 27V41H1z', 27], ['M1 31h58v10H1z', 31], ['M1 33.500h58V41H1zM1 30h58v1.800H1z', 33.5]][sum];
   return `<svg class="crate" viewBox="0 0 66 42" width="${w}" height="${(w * 42 / 66).toFixed(1)}" aria-hidden="true">
-    <path d="M1 7l6-6h58l-6 6z" fill="${face}"/><path d="M1 7l6-6h58l-6 6z" fill="#fff" opacity=".45"/>
-    <path d="M59 7l6-6v34l-6 6z" fill="${band}"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".28"/>
-    <path d="M1 7h58v34H1z" fill="${face}"/><path d="M1 33h58v8H1z" fill="${band}"/><path d="M1 30.500q29-5 58 1V34H1z" fill="${band}"/>
-    <text x="30" y="${20 + size * .2}" font-size="${size}" font-weight="800" text-anchor="middle" fill="${ink}">${safe(name)}</text>
-    ${sub ? `<text x="4" y="39.300" font-size="6.500" font-weight="800" fill="${light(band) ? '#1b1b1b' : '#fff'}">${safe(sub)}</text>` : ''}
-    <path d="M1 7h58v34H1z" fill="none" stroke="#000" stroke-opacity=".16" stroke-width=".6"/></svg>`;
+    <path d="M1 7l6-6h58l-6 6z" fill="${face}"/><path d="M1 7l6-6h58l-6 6z" fill="${pale ? '#000' : '#fff'}" opacity="${pale ? .09 : .3}"/>
+    <path d="M59 7l6-6v34l-6 6z" fill="${face}"/><path d="M59 ${y}l6-6V35l-6 6z" fill="${band}"/><path d="M59 7l6-6v34l-6 6z" fill="#000" opacity=".26"/>
+    <path d="M1 7h58v34H1z" fill="${face}"/><path d="${wave}" fill="${band}"/>
+    <text x="30" y="${19 + size * .2}" font-size="${size}" font-weight="800" text-anchor="middle" fill="${ink}">${safe(name)}</text>
+    ${sub ? `<text x="4" y="39.500" font-size="6.500" font-weight="800" fill="${light(band) ? '#1b1b1b' : '#fff'}">${safe(sub)}</text>` : ''}
+    <path d="M1 7l6-6h58v34l-6 6H1zM1 7h58v34M59 7l6-6" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".6"/></svg>`;
 };

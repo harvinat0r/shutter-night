@@ -5,10 +5,12 @@
   const files = new Map();
   const KINDS = {
     stores: { title: '가까운 등록 편의점', about: n => `보건소에 약 판매를 등록한 전국 ${n}곳이에요. 약이 남아 있는지는 매장에 물어보세요.`, none: '50km 안에 등록된 매장이 없어요.' },
-    pharmacies: { title: '지금 문 연 약국', about: n => `전국 약국 ${n}곳의 등록된 운영시간으로 찾아요. 실제와 다를 수 있으니 가기 전에 꼭 전화하세요.`, none: '50km 안에 지금 문 연 약국이 없어요. 급하면 119에 전화하세요.' },
+    pharmacies: { title: '지금 문 연 약국', about: n => `전국 약국 ${n}곳의 등록된 운영시간으로 찾아요. 실제와 다를 수 있으니 가기 전에 꼭 전화하세요.`, none: '50km 안에 지금 문 연 약국이 없어요. 위의 ‘편의점’에서 약 파는 곳을 볼 수 있어요. 급하면 119에 전화하세요.' },
   };
   const indexes = {};
   let kind = 'stores', index = null, all = [], shown = STEP, turn = 0;
+  // 마지막으로 찾은 내 위치. 편의점과 약국을 바꿔도 같은 자리에서 찾는다
+  let spot = null;
 
   const get = path => fetch(path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const open = code => {
@@ -56,11 +58,12 @@
   const rows = (region, list) => list.map(([name, addr, lat, lng, tel, hours]) => ({ name: kind === 'stores' ? sign(name) : name, addr, lat, lng, tel, hours, sido: region[1] }));
   const say = text => { $('stMsg').textContent = text; };
   const count = () => { const n = draw(); say(n ? (kind === 'stores' ? `${n.toLocaleString()}곳` : `지금 문 연 곳 ${n.toLocaleString()}곳, 늦게까지 여는 순서`)
-    : $('q').value ? '맞는 곳이 없어요. 다른 낱말로 찾아보세요.' : '이 지역에는 지금 문 연 약국이 없어요. 옆 지역이나 내 위치로 찾아보세요.'); };
+    : $('q').value ? '맞는 곳이 없어요. 다른 낱말로 찾아보세요.' : '이 지역에는 지금 문 연 약국이 없어요. 옆 지역이나 내 위치로 찾거나, 위의 ‘편의점’을 눌러 보세요.'); };
 
   async function pick(code) {
     const mine = ++turn, region = index.regions.find(r => r[0] === +code);
     if (!region) return;
+    spot = null;
     say('불러오는 중이에요.');
     try {
       const list = await open(region[0]);
@@ -85,6 +88,7 @@
 
   async function nearest(lat, lng) {
     const mine = ++turn;
+    spot = [lat, lng]; say('가까운 곳을 찾고 있어요.');
     const order = index.regions.filter(r => r[4]).map(r => [toBox(lat, lng, r[4]), r]).sort((a, b) => a[0] - b[0]);
     let found = [];
     // 다섯 번째로 가까운 매장보다 먼 지역은 볼 필요가 없다
@@ -113,13 +117,13 @@
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   };
   $('sido').onchange = () => {
-    turn++; all = []; $('q').hidden = true; draw(); say('');
+    turn++; spot = null; all = []; $('q').hidden = true; draw(); say('');
     const list = towns($('sido').value);
     if (list.length === 1) { $('gu').value = list[0][0]; pick(list[0][0]); }
   };
   $('gu').onchange = () => pick($('gu').value);
   $('q').oninput = () => { shown = STEP; count(); };
-  $('more').onclick = () => { shown += 10; draw(); };
+  $('more').onclick = () => { const n = $('st').children.length; shown += 10; draw(); $('st').children[n]?.querySelector('a').focus({ preventScroll: true }); };
 
   async function show(next) {
     const mine = ++turn;
@@ -139,6 +143,7 @@
       if (kind === 'stores') { const [y, m, day] = d.date.split('-').map(Number); $('storeD').textContent = `${y}년 ${m}월 ${day}일`; }
       options($('sido'), '시도', [...new Set(d.regions.map(r => r[1]))].map(s => [s, s]));
       $('near').disabled = $('sido').disabled = false;
+      if (spot) { nearest(...spot).catch(() => say('목록을 불러오지 못했어요. 다시 눌러 주세요.')); return; }
       const last = d.regions.find(r => r[0] === +remember('region'));
       if (last) { $('sido').value = last[1]; towns(last[1]); $('gu').value = last[0]; pick(last[0]); }
     } catch { if (mine === turn) say('목록을 불러오지 못했어요. 새로고침해 주세요.'); }
@@ -147,6 +152,12 @@
   $('goPh').onclick = () => { show('pharmacies'); $('whereT').focus({ preventScroll: true }); $('where').scrollIntoView(); };
   $('go').addEventListener('click', () => { if (kind !== 'stores') show('stores'); });
   // 화면을 켜 둔 사이 닫은 약국을 목록에서 뺀다
-  setInterval(() => { if (kind === 'pharmacies' && all.length) draw(); }, 60000);
+  setInterval(() => {
+    if (kind !== 'pharmacies' || !all.length) return;
+    const n = all.length;
+    all = live(all);
+    // 바뀐 때만 다시 그려야 목록에 있던 초점이 사라지지 않는다
+    if (all.length !== n) { if ($('q').hidden) draw(); else count(); }
+  }, 60000);
   show('stores');
 }
