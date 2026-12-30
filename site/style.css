@@ -103,3 +103,6 @@ dialog::backdrop{background:#07121ddd}
 .flip img{position:absolute;inset:0;backface-visibility:hidden}.flip img+img{transform:rotateX(180deg)}
 .got .flip{animation:tumble .6s ease-out}@keyframes tumble{0%{transform:rotateX(-540deg)}}
 .back .flip{transform:rotateX(180deg)}
+.info .kind{margin:0 0 18px}
+.st b .until{color:#0c6856}
+button.btn{cursor:pointer;font:inherit;font-weight:700}
